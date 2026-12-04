@@ -143,7 +143,8 @@ Native C++ plugins may be considered later, but they require a separate compatib
 | Language | C++20 baseline | Intended |
 | Build | CMake | Intended |
 | Graphics | Vulkan first, Direct3D 12 additional backend | Intended |
-| Rendering | Backend-independent RHI | Proposed architecture |\n| World generation | Seeded, deterministic procedural systems and planets; hierarchical galaxy generation | Foundational design goal |
+| Rendering | Backend-independent RHI | Proposed architecture |
+| World generation | Seeded, deterministic procedural systems and planets; hierarchical galaxy generation | Foundational design goal |
 | Platforms | Windows first; Linux-compatible architecture | Goal |
 | Scripting | Lua | Intended |
 | Multiplayer | Shared LAN/internet protocol | Required design goal |
