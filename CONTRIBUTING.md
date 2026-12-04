@@ -2,7 +2,7 @@
 
 Thank you for your interest in SpaceSim! Contributions of all sizes are welcome: code, bug reports, design proposals, documentation, tests, translations, and constructive reviews.
 
-The project is in an early concept stage. Discussion and careful design work are especially valuable right now.
+The project is in the 0.0.1 foundation milestone. The current code is a minimal C++20/CMake executable and smoke test; renderer and simulation features are not implemented yet. See [the development build guide](docs/DEVELOPMENT.md).
 
 ## Before you start
 
@@ -51,7 +51,7 @@ All PRs receive human review. Reviewers may request changes, ask for a smaller s
 
 ## Code conventions
 
-The project is still establishing its detailed style guide. Until one is published:
+The shared C++ formatting configuration is in `.clang-format`. Until automated formatting checks are added:
 
 - Use C++20-compatible code.
 - Prefer clear names and straightforward control flow.
@@ -61,6 +61,7 @@ The project is still establishing its detailed style guide. Until one is publish
 - Use 4 spaces for C++ indentation and 2 spaces for YAML/CMake where appropriate.
 - Keep comments focused on intent, constraints, and non-obvious behavior.
 - Do not commit generated build output or local IDE state.
+- Build and run tests using the commands in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 Do not introduce a formatter, static-analysis tool, or large dependency solely for a small change without discussing it first.
 
