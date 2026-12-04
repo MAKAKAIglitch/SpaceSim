@@ -1,0 +1,90 @@
+# SpaceSim — Roadmap
+
+This roadmap is directional. It is not a release schedule, and items are not complete until implemented, tested, and documented.
+
+## Phase 0 — Public project foundation
+
+- [x] Publish the repository.
+- [x] Establish the project overview and initial specification.
+- [x] Select MIT for project code.
+- [x] Publish contribution and security guidance.
+- [ ] Agree on the first architecture decisions through public discussion.
+- [ ] Define coding style, test strategy, and supported compiler versions.
+- [ ] Set up a minimal CMake project and CI build matrix.
+
+## Phase 1 — Engine foundation
+
+- [ ] Application lifecycle, logging, configuration, and error handling.
+- [ ] Window and input layer.
+- [ ] Minimal renderer using Vulkan.
+- [ ] RHI boundary that can support a Direct3D 12 backend.
+- [ ] Asset loading and basic resource management.
+- [ ] Developer UI and diagnostics.
+- [ ] Unit-test and integration-test foundations.
+
+## Phase 2 — Simulation foundation
+
+- [ ] SI units and explicit unit conversions.
+- [ ] Coordinate frames and transformations.
+- [ ] Simulation clock and time control.
+- [ ] Celestial-body data model.
+- [ ] Two-body orbital propagation and orbital elements.
+- [ ] Tests against known analytical/reference cases.
+- [ ] Camera-relative rendering and large-world precision strategy.
+
+## Phase 3 — First playable spaceflight slice
+
+- [ ] Earth and Moon environment.
+- [ ] Basic vehicle editor and attachment system.
+- [ ] A small set of tanks, engines, and structural parts.
+- [ ] Propellant consumption and thrust.
+- [ ] Launch and stable-orbit gameplay.
+- [ ] Orbital map and maneuver visualization.
+- [ ] Local save/load.
+
+## Phase 4 — Spacecraft systems and communications
+
+- [ ] Electrical power and batteries.
+- [ ] Attitude control and basic onboard automation.
+- [ ] Antennas, radios, and ground stations.
+- [ ] Line-of-sight and celestial-body occultation.
+- [ ] Relay satellites and multi-hop communication paths.
+- [ ] Signal delay and configurable link-quality model.
+
+## Phase 5 — Multiplayer foundation
+
+- [ ] Versioned protocol and transport layer.
+- [ ] Local dedicated server process.
+- [ ] LAN discovery and manual IP connection.
+- [ ] Shared cooperative session.
+- [ ] Authoritative server simulation and state replication.
+- [ ] Join/leave and reconnect handling.
+- [ ] Headless server build for Windows and Linux.
+
+## Phase 6 — Modding and community servers
+
+- [ ] Lua runtime and documented API.
+- [ ] Data-driven parts and engine definitions.
+- [ ] Mod manifests, dependencies, and compatibility checks.
+- [ ] Server-side mod validation.
+- [ ] Persistent world save/recovery.
+- [ ] Community server configuration and administration.
+- [ ] Official server deployment model, if community demand and resources justify it.
+
+## Phase 7 — Solar System
+
+- [ ] Additional planets and moons.
+- [ ] Atmosphere and aerodynamic models.
+- [ ] Interplanetary transfers.
+- [ ] Surface operations and landing systems.
+- [ ] Rovers, bases, and orbital stations.
+- [ ] Improved multi-body dynamics and long-duration mission support.
+
+## Long-term direction — Interstellar space
+
+- [ ] Star-system data and navigation.
+- [ ] Interstellar propulsion and travel-time model.
+- [ ] Scalable simulation of distant systems.
+- [ ] Exploration and infrastructure beyond the Solar System.
+
+Interstellar travel is a long-term ambition. It should be approached only after the Solar System simulation has a stable, well-tested foundation.

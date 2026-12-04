@@ -1,0 +1,194 @@
+# SpaceSim — Project Specification
+
+**Status:** living design document · **Stage:** concept / pre-alpha
+
+This document records the current direction of SpaceSim. It is intentionally explicit about the difference between confirmed project goals and implementation decisions that still need research.
+
+## 1. Product vision
+
+SpaceSim is an open-source spaceflight simulation and game. Its central experience is designing spacecraft, operating missions, and building a space infrastructure that behaves as a connected system.
+
+The project takes inspiration from the engineering and sandbox structure of Kerbal Space Program, but aims to give additional depth to orbital operations, communications, navigation, spacecraft systems, and multiplayer cooperation.
+
+The game should be approachable enough to experiment with, while allowing players to understand and work with meaningful engineering constraints.
+
+## 2. Core pillars
+
+### 2.1 Vehicle engineering
+
+The construction system should support modular launch vehicles and spacecraft. Planned properties include:
+
+- Part mass, dimensions, attachment nodes, and structural limits.
+- Propellant tanks, engine types, feed systems, and fuel mixtures.
+- Thrust, specific impulse, throttle limits, and engine operating conditions.
+- Staging, separation, fairings, payloads, and deployment mechanisms.
+- Center of mass, center of thrust, inertia, and stability.
+- Electrical power, batteries, thermal behavior, and communications equipment.
+- Failures and reliability as optional or configurable simulation layers.
+
+Parts should be data-driven where practical. Lua should extend behavior through a documented API rather than requiring arbitrary native code for ordinary content.
+
+### 2.2 Flight and orbital mechanics
+
+The simulation should cover:
+
+- Launch and atmospheric ascent.
+- Orbital insertion and orbit changes.
+- Rendezvous, proximity operations, and docking.
+- Atmospheric entry, descent, and landing.
+- Transfers between planets and moons.
+- Perturbations and multi-body effects at an appropriate level of fidelity.
+
+The simulation should use explicit units and well-defined reference frames. SI units are the default internal convention. Precision requirements must be considered separately for orbital state, local rigid-body simulation, and rendering.
+
+### 2.3 Spacecraft systems
+
+Spacecraft should be more than visual objects. Planned systems include:
+
+- Propulsion and propellant management.
+- Electrical generation and distribution.
+- Thermal control.
+- Attitude determination and control.
+- Onboard computers and automation.
+- Sensors and navigation.
+- Communications equipment and antennas.
+- Payloads and deployable structures.
+
+The depth of each subsystem can be configurable so that players can choose between a lighter experience and a more demanding simulation.
+
+### 2.4 Communications and infrastructure
+
+Communications are a first-class gameplay and simulation system, not a cosmetic range indicator.
+
+The long-term model should be able to account for:
+
+- Line of sight and occultation by celestial bodies.
+- Ground stations, antennas, relay satellites, and spacecraft radios.
+- Antenna orientation and gain.
+- Transmit power, frequency bands, receiver sensitivity, and data rate.
+- Signal delay over distance.
+- Coverage windows and handovers between stations or relays.
+- Communication blackouts when no valid path exists.
+
+The first implementation can use a simplified, documented link model. More detailed link budgets can be introduced incrementally.
+
+### 2.5 Celestial bodies and exploration
+
+The initial world target is the complete Solar System, developed in stages:
+
+- Earth and the Moon as the first useful environment.
+- Other planets and moons.
+- Atmospheres, surfaces, orbital environments, and landing sites.
+- Interplanetary navigation and deep-space operations.
+- Stations, bases, surface vehicles, and long-duration infrastructure.
+
+Interstellar travel and a larger galaxy are long-term goals, not requirements for the first playable release. The world model should avoid assumptions that make this expansion impossible.
+
+## 3. Multiplayer and networking
+
+Multiplayer is a foundational architectural requirement, even if it is not part of the first prototype.
+
+### Supported play styles
+
+- **Single-player:** a local world that does not require an account or internet connection.
+- **Cooperative sessions:** friends work together in a shared session.
+- **Persistent worlds:** long-running worlds that continue to exist between player sessions.
+
+### Connection methods
+
+- **LAN:** local server discovery and direct connection without an external service.
+- **Internet:** direct or server-mediated connections, depending on the hosting environment.
+- **Dedicated server:** a headless server process that can run independently of the graphical client.
+
+### Server ecosystem
+
+The intended ecosystem includes official servers maintained by the project and community/private servers operated by players or groups. Server operators should be able to configure their worlds, install compatible server-side content, and manage access.
+
+The network protocol should not depend on a proprietary platform account or storefront. LAN play must remain possible without an internet connection.
+
+### Networking principles
+
+- The server is authoritative for shared-world state.
+- Clients send player intent and commands; the server validates and simulates authoritative changes.
+- The protocol is versioned.
+- Simulation state, visual presentation, and transient effects are replicated at appropriate rates.
+- Interpolation and prediction are used where they improve responsiveness without changing authoritative outcomes.
+- Long-running worlds need persistence, migration/versioning, and recovery strategies.
+- Mod compatibility is checked before a client joins a modded server.
+
+Time acceleration is a major multiplayer design problem. The project must define shared time-warp rules, pause behavior, catch-up, and handling of players or vehicles that need different simulation detail before persistent multiplayer is considered complete.
+
+## 4. Modding
+
+Lua is the intended scripting language for gameplay extensions and automation.
+
+Planned modding capabilities include:
+
+- Parts, engines, propellants, and spacecraft configuration.
+- Mission and scenario definitions.
+- Onboard automation and control logic.
+- User interface extensions.
+- Celestial-body and system data, subject to supported content formats.
+- Server rules and approved gameplay extensions.
+
+The mod API must be versioned and documented. Scripts should run in a controlled environment with explicit permissions and resource limits. A mod should not automatically receive unrestricted filesystem, process, or network access.
+
+Native C++ plugins may be considered later, but they require a separate compatibility and security policy.
+
+## 5. Technology direction
+
+| Area | Current direction | Status |
+| --- | --- | --- |
+| Language | C++20 baseline | Intended |
+| Build | CMake | Intended |
+| Graphics | Vulkan first, Direct3D 12 additional backend | Intended |
+| Rendering | Backend-independent RHI | Proposed architecture |
+| Platforms | Windows first; Linux-compatible architecture | Goal |
+| Scripting | Lua | Intended |
+| Multiplayer | Shared LAN/internet protocol | Required design goal |
+| Servers | Dedicated, official, community, and private | Required design goal |
+| License | MIT | Selected for project code |
+
+Specific libraries are not yet locked in. Every dependency must be reviewed for license compatibility, maintenance activity, supported platforms, known security issues, and suitability for the project's actual requirements.
+
+## 6. Open-source and governance goals
+
+SpaceSim is developed in public. Anyone should be able to:
+
+- Read and fork the source.
+- Open issues and propose features.
+- Submit pull requests.
+- Improve documentation, tests, tooling, and translations.
+- Discuss and challenge technical decisions respectfully.
+- Build and operate compatible community servers.
+
+All contributions are reviewed for correctness, maintainability, compatibility, licensing, and project direction. A pull request is welcome even when the proposed approach may need changes.
+
+The project uses the MIT License for its code. Third-party dependencies and future assets retain their own licenses, which must be recorded clearly.
+
+## 7. Non-goals for the first playable milestone
+
+The first playable milestone does not need:
+
+- The entire galaxy.
+- Full real-world engineering fidelity for every subsystem.
+- Persistent online worlds.
+- A public server directory or account service.
+- A complete in-game mod browser.
+- Every planned graphics backend.
+
+The first goal is a small, technically sound vertical slice that proves the core architecture.
+
+## 8. First vertical-slice target
+
+A useful first vertical slice should eventually demonstrate:
+
+1. A small scene containing Earth and the Moon.
+2. A basic vehicle editor with a few modular parts.
+3. A launch vehicle that can launch and reach a stable orbit.
+4. A map or orbital view that displays the vehicle's orbit.
+5. A simple spacecraft radio and ground-station visibility model.
+6. Save/load of a local simulation.
+7. Automated tests for units, coordinate transforms, and orbital calculations.
+
+This is a target for planning, not a claim that these features are implemented.
