@@ -1,5 +1,7 @@
 # SpaceSim — Roadmap
 
+> For user-visible version milestones and acceptance criteria from 0.0.1 through 1.0.0, see [RELEASE_PLAN.md](RELEASE_PLAN.md). This file tracks the underlying technical work.
+
 This roadmap is directional. It is not a release schedule, and items are not complete until implemented, tested, and documented.
 
 ## Phase 0 — Public project foundation
