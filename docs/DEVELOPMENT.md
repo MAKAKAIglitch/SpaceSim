@@ -71,6 +71,7 @@ cmake --build --preset release
 - `src/app/` — executable entry point.
 - `src/core/` — foundational core implementation.
 - `tests/` — automated tests.
+- `.clang-format` — shared C++ formatting rules.
 - `docs/` — product and engineering documentation.
 
 ## Current limitations
