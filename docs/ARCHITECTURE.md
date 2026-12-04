@@ -34,7 +34,8 @@ SpaceSim/
 │   ├── Power/
 │   ├── Thermal/
 │   ├── Communications/
-│   └── CelestialBodies/
+│   ├── CelestialBodies/
+│   └── ProceduralGeneration/ # seeds, systems, planets, terrain, galaxy
 ├── Game/
 ├── Networking/
 │   ├── Protocol/
