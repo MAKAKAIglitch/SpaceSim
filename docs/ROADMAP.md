@@ -118,3 +118,23 @@ The infrastructure simulation is developed incrementally. A first relay network 
 - [ ] Exploration and infrastructure beyond the Solar System.
 
 Interstellar travel is a long-term ambition. It should be approached only after the Solar System simulation has a stable, well-tested foundation.
+
+
+## Cross-cutting engineering track — Hardware acceleration
+
+This work supports every simulation and rendering phase. It should begin with the engine foundation and expand only when representative benchmarks identify useful acceleration opportunities.
+
+- [ ] Establish a portable CPU baseline and supported architecture/compiler matrix.
+- [ ] Add runtime CPU feature detection that also verifies OS-managed vector-state support.
+- [ ] Add per-kernel dispatch for optimized x86 paths (as applicable: SSE, AVX, AVX2, FMA3, and individually supported AVX-512 subsets).
+- [ ] Add optimized paths for other supported CPU architectures, such as ARM NEON/SVE, where practical.
+- [ ] Add correctness tests comparing every optimized kernel with its portable baseline.
+- [ ] Add benchmarks for orbital propagation, procedural generation, communication geometry, and other measured hot paths.
+- [ ] Add a CPU job system with clear task dependencies and data ownership.
+- [ ] Prototype Vulkan compute for a workload large enough to benefit from GPU offload.
+- [ ] Keep CPU fallback implementations and validate GPU numerical error and synchronization behavior.
+- [ ] Add diagnostics for detected CPU/GPU capabilities and selected execution paths.
+- [ ] Evaluate Direct3D 12 compute when that backend is implemented.
+- [ ] Test fallback startup on machines without optional instruction sets or supported compute GPUs.
+
+Do not enable an ISA globally just because it is available, and do not move simulation work to the GPU without profiling. The widest vector path or GPU path is accepted only when it is correct and measurably faster for its target workload.
