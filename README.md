@@ -14,6 +14,9 @@ SpaceSim is inspired by the engineering depth and freedom of Kerbal Space Progra
 
 - **Vehicle engineering:** modular rockets and spacecraft, propulsion, propellants, staging, mass properties, power, thermal management, and optional failure modes.
 - **Orbital mechanics:** launches, orbit changes, rendezvous, docking, re-entry, multi-body effects, and interplanetary transfers.
+- **System map and mission operations:** a hierarchical map from local orbit to the Solar System, selectable spacecraft, orbit/trajectory views, time controls, and detailed object inspectors.
+- **Deep-space missions:** long-duration probes, delayed radio links, contact windows, onboard data storage, and radioisotope power systems with declining output.
+- **Advanced spacecraft:** future chemical, electric, nuclear thermal, and nuclear electric propulsion, plus walkable interiors for suitably designed crewed ships and stations.
 - **Connected space infrastructure:** player-designed satellites, relay constellations, ground gateways, orbital internet, routing, signal delay, and communication blackouts.
 - **Orbital industry:** robotic collectors, resource depots, refineries, assembly platforms, and servicing stations.
 - **Orbital computing:** data centers and distributed workloads constrained by power, thermal, compute, and network budgets.
@@ -67,7 +70,8 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 ## Project documents
 
 - [Project specification](docs/PROJECT_SPEC.md) — goals, scope, simulation requirements, and product direction.
-- [Space infrastructure](docs/SPACE_INFRASTRUCTURE.md) — satellites, networks, orbital industry, and data centers.
+- [Space infrastructure](docs/SPACE_INFRASTRUCTURE.md) — satellites, networks, orbital industry, data centers, and deep-space power.
+- [System map and operations](docs/MAP_AND_OPERATIONS.md) — map navigation, object inspection, trajectories, and mission management.
 - [Architecture](docs/ARCHITECTURE.md) — proposed engine boundaries and technical constraints.
 - [Roadmap](docs/ROADMAP.md) — staged development plan.
 - [Contributing guide](CONTRIBUTING.md) — how to participate.
