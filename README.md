@@ -14,7 +14,10 @@ SpaceSim is inspired by the engineering depth and freedom of Kerbal Space Progra
 
 - **Vehicle engineering:** modular rockets and spacecraft, propulsion, propellants, staging, mass properties, power, thermal management, and optional failure modes.
 - **Orbital mechanics:** launches, orbit changes, rendezvous, docking, re-entry, multi-body effects, and interplanetary transfers.
-- **Connected space infrastructure:** satellites, relay networks, ground stations, navigation systems, signal visibility, and communication blackouts.
+- **Connected space infrastructure:** player-designed satellites, relay constellations, ground gateways, orbital internet, routing, signal delay, and communication blackouts.
+- **Orbital industry:** robotic collectors, resource depots, refineries, assembly platforms, and servicing stations.
+- **Orbital computing:** data centers and distributed workloads constrained by power, thermal, compute, and network budgets.
+- **Scalable physics:** high-fidelity simulation where it matters, with validated lower-cost models for distant or inactive objects.
 - **Procedural universe:** distinctive planets and star systems generated from reproducible seeds, with a long-term goal of a structured procedural galaxy.
 - **A complete Solar System:** reference-based astronomical data combined with procedural terrain, atmospheres, clouds, and surface detail.
 - **Long-term exploration:** stations, bases, rovers, resource systems, and eventually interstellar travel.
