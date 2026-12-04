@@ -153,7 +153,7 @@ Each ADR should contain context and problem, options considered, decision and ra
 
 Open questions should be discussed publicly before they become expensive implementation constraints.
 
-## 10. Procedural universe architecture
+## 7. Procedural universe architecture
 
 Procedural generation is a foundational engine/simulation capability, not a late visual effect. Keep generation data and rules separate from rendering and live simulation.
 
