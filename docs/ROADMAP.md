@@ -36,17 +36,26 @@ This roadmap is directional. It is not a release schedule, and items are not com
 - [ ] Tests against known analytical/reference cases.
 - [ ] Camera-relative rendering and large-world precision strategy.
 
-## Phase 3 — First playable spaceflight slice
+## Phase 3 — Earth Orbital Sandbox
 
+This is the first major playable milestone. The goal is a coherent Earth–Moon simulation, with the Sun providing illumination, and a map-driven mission-operations workflow.
+
+- [ ] Sun, Earth, and Moon reference data, scale strategy, rotation, illumination, and orbital motion.
+- [ ] Hierarchical system/orbital map with zoom, time controls, object selection, and orbit paths.
+- [ ] Object inspector for orbital state, physical properties, and subsystem status.
 - [ ] Earth and Moon environment.
 - [ ] Basic vehicle editor and attachment system.
 - [ ] A small set of tanks, engines, and structural parts.
 - [ ] Propellant consumption and thrust.
 - [ ] Launch and stable-orbit gameplay.
-- [ ] Orbital map and maneuver visualization.
-- [ ] Local save/load.
+- [ ] Orbital map and maneuver visualization integrated with object inspection.
+- [ ] Local save/load, including simulation time and spacecraft state.
 
 ## Phase 4 — Spacecraft systems and communications
+
+- [ ] Basic radio links with propagation delay and ground-station visibility.
+- [ ] Radioisotope power source model with decay heat and electrical conversion.
+- [ ] Deep-space probe scenario with long-duration cruise, onboard data storage, and declining available power.
 
 The infrastructure simulation is developed incrementally. A first relay network should be small and measurable before large constellations or orbital data centers are attempted.
 
@@ -82,6 +91,9 @@ The infrastructure simulation is developed incrementally. A first relay network 
 - [ ] Official server deployment model, if community demand and resources justify it.
 
 ## Phase 7 — Solar System and industrial infrastructure
+
+- [ ] Nuclear thermal and nuclear electric propulsion models with explicit engineering constraints.
+- [ ] Walkable spacecraft and station interiors with compartments, hatches, collision, and interactable equipment.
 
 - [ ] Additional planets and moons.
 - [ ] Hybrid real Solar System reference catalog with procedural visual layers.
