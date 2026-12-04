@@ -56,7 +56,22 @@ The long-term model should be able to account for:
 
 The first implementation can use a simplified, documented link model. More detailed link budgets can be introduced incrementally.
 
-### 2.5 Procedural universe
+Long-term communications gameplay includes player-designed relay constellations, Starlink-like orbital internet, inter-satellite RF and optical links, ground gateways, routing, queues, congestion, handovers, store-and-forward, and end-to-end latency. Coverage and capacity must emerge from orbital geometry and equipment rather than an arbitrary coverage-radius statistic.
+
+### 2.5 Player-built space infrastructure
+
+Players should be able to design and operate their own satellites and orbital installations from modular, data-driven components. Planned infrastructure includes:
+- Communications and navigation satellites, relay constellations, optical terminals, and ground gateways.
+- Robotic collectors, resource depots, orbital refineries, assembly platforms, repair and servicing stations.
+- Power-generation and storage systems, thermal-control equipment, and radiators.
+- Orbital data centers with compute, memory/storage, networking, power, and heat-rejection modules.
+- Distributed computing networks that can schedule workloads across ground and orbital facilities.
+
+Infrastructure modules should have meaningful mass, power demand/generation, heat, throughput, storage, pointing and operating limits, and reliability where enabled. Industrial production should have explicit inputs, outputs, throughput, energy costs, and logistics.
+
+Data-center gameplay can simulate compute workloads without running real neural-network frameworks. Neural-network-like workloads may be represented as graphs of tasks/layers with compute, memory, and data-transfer requirements. Their execution depends on available accelerators, network latency/bandwidth, power, thermal limits, and node availability.
+
+### 2.6 Procedural universe
 
 Procedural generation is a core world-building system. SpaceSim should create distinctive planets, moons, star systems, and eventually a structured galaxy from reproducible seeds.
 
@@ -71,7 +86,7 @@ A master seed, stable sub-seeds, and explicit generator versions must make world
 
 The universe must be streamed hierarchically. Distant stars and systems remain compact records; detailed planets and terrain are generated on demand with level of detail and caching. The game must not fully simulate the entire galaxy at all times.
 
-### 2.6 Celestial bodies and exploration
+### 2.7 Celestial bodies and exploration
 
 The initial world target is the complete Solar System, developed in stages: Earth and the Moon first, then other planets and moons, atmospheres, surfaces, orbital environments, landing sites, interplanetary navigation, stations, bases, surface vehicles, and long-duration infrastructure.
 
