@@ -200,3 +200,24 @@ A useful first vertical slice should eventually demonstrate:
 The first slice does not require walkable interiors, nuclear propulsion, a complete radio-frequency engineering model, full Solar System surface exploration, or multiplayer. These remain architectural and roadmap goals.
 
 This is a target for planning, not a claim that these features are implemented.
+
+
+## 9. Hardware utilization and adaptive acceleration
+
+SpaceSim should make effective use of the hardware available on each player's computer without excluding older or lower-power systems. Performance features are detected at runtime and selected automatically; unsupported instructions or APIs are never executed.
+
+### CPU
+
+The engine should provide a portable baseline and optimized code paths selected per workload. On x86/x64, candidate paths include SSE, AVX, AVX2, FMA3, and individually detected AVX-512 subsets. Detection must include OS support for saving/restoring extended vector state, not just CPU feature bits. Other supported CPU architectures should use their appropriate vector facilities, such as ARM NEON or SVE, when available.
+
+The application must not require AVX2, FMA3, or AVX-512 to launch. Optimized code must be isolated so the baseline remains runnable on CPUs without those features. Wider vector instructions should be benchmarked on actual workloads; the widest available ISA is not necessarily the fastest on every processor.
+
+### GPU
+
+The engine should be able to offload suitable parallel workloads to a supported GPU, initially through the planned Vulkan path and later through the Direct3D 12 backend where appropriate. Candidate tasks include large batches of independent calculations and selected procedural or visibility workloads. CPU implementations remain available as a fallback. GPU offload must account for transfer and synchronization costs and must not compromise authoritative simulation correctness or multiplayer consistency.
+
+### Scheduling and diagnostics
+
+A job system should coordinate CPU threads and accelerators based on task dependencies, data ownership, workload size, and determinism requirements. The game should expose diagnostics showing detected capabilities and the implementation selected for important kernels. An automatic mode is the default; safe overrides may be provided for troubleshooting and benchmarking.
+
+The goal is to use the fastest measured implementation that is correct on the current hardware—not to enable every instruction set indiscriminately. Correctness tests, fallback tests, cross-architecture builds, and representative performance benchmarks are required.
