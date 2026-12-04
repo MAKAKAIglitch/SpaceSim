@@ -56,7 +56,22 @@ The long-term model should be able to account for:
 
 The first implementation can use a simplified, documented link model. More detailed link budgets can be introduced incrementally.
 
-### 2.5 Celestial bodies and exploration
+### 2.5 Procedural universe
+
+Procedural generation is a core world-building system. SpaceSim should create distinctive planets, moons, star systems, and eventually a structured galaxy from reproducible seeds.
+
+The visual and physical design should be scientifically inspired:
+- Rocky planets may have recognizable real-world analogues while receiving distinct procedural geography, craters, surface materials, and atmospheres.
+- Gas giants may have generated bands, storms, rings, and moons.
+- Star systems should be generated from constrained stellar and orbital parameters rather than arbitrary random placement.
+- Galaxy-scale generation should create coherent morphology and stellar populations, not a uniform random cloud.
+- The known Solar System may combine curated astronomical reference data with procedural visual layers; generated fictional worlds must be clearly distinguished from exact real-world data.
+
+A master seed, stable sub-seeds, and explicit generator versions must make worlds reproducible. The same seed and generator version should produce the same generated definitions regardless of loading order or thread scheduling. Saves and multiplayer sessions must record generator and content versions.
+
+The universe must be streamed hierarchically. Distant stars and systems remain compact records; detailed planets and terrain are generated on demand with level of detail and caching. The game must not fully simulate the entire galaxy at all times.
+
+### 2.6 Celestial bodies and exploration
 
 The initial world target is the complete Solar System, developed in stages: Earth and the Moon first, then other planets and moons, atmospheres, surfaces, orbital environments, landing sites, interplanetary navigation, stations, bases, surface vehicles, and long-duration infrastructure.
 
@@ -113,7 +128,7 @@ Native C++ plugins may be considered later, but they require a separate compatib
 | Language | C++20 baseline | Intended |
 | Build | CMake | Intended |
 | Graphics | Vulkan first, Direct3D 12 additional backend | Intended |
-| Rendering | Backend-independent RHI | Proposed architecture |
+| Rendering | Backend-independent RHI | Proposed architecture |\n| World generation | Seeded, deterministic procedural systems and planets; hierarchical galaxy generation | Foundational design goal |
 | Platforms | Windows first; Linux-compatible architecture | Goal |
 | Scripting | Lua | Intended |
 | Multiplayer | Shared LAN/internet protocol | Required design goal |
@@ -132,7 +147,7 @@ The project uses the MIT License for its code. Third-party dependencies and futu
 
 ## 7. Non-goals for the first playable milestone
 
-The first playable milestone does not need the entire galaxy, full real-world engineering fidelity for every subsystem, persistent online worlds, a public server directory or account service, a complete in-game mod browser, or every planned graphics backend.
+The first playable milestone does not need the entire galaxy or a complete procedural galaxy generator, full real-world engineering fidelity for every subsystem, persistent online worlds, a public server directory or account service, a complete in-game mod browser, or every planned graphics backend.
 
 The first goal is a small, technically sound vertical slice that proves the core architecture.
 
@@ -140,7 +155,7 @@ The first goal is a small, technically sound vertical slice that proves the core
 
 A useful first vertical slice should eventually demonstrate:
 
-1. A small scene containing Earth and the Moon.
+1. A small scene containing Earth and the Moon, with an initial procedural planet test scene.
 2. A basic vehicle editor with a few modular parts.
 3. A launch vehicle that can launch and reach a stable orbit.
 4. A map or orbital view that displays the vehicle's orbit.
