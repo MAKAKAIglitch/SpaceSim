@@ -48,12 +48,18 @@ This roadmap is directional. It is not a release schedule, and items are not com
 
 ## Phase 4 — Spacecraft systems and communications
 
+The infrastructure simulation is developed incrementally. A first relay network should be small and measurable before large constellations or orbital data centers are attempted.
+
 - [ ] Electrical power and batteries.
 - [ ] Attitude control and basic onboard automation.
 - [ ] Antennas, radios, and ground stations.
 - [ ] Line-of-sight and celestial-body occultation.
 - [ ] Relay satellites and multi-hop communication paths.
 - [ ] Signal delay and configurable link-quality model.
+- [ ] Antenna pointing, link budgets, frequency/bandwidth, and link margin.
+- [ ] Multi-hop routing, queues, congestion, store-and-forward, and handovers.
+- [ ] Player-built relay constellation and orbital internet prototype.
+- [ ] Inter-satellite optical link prototype with pointing/acquisition constraints.
 
 ## Phase 5 — Multiplayer foundation
 
@@ -75,7 +81,7 @@ This roadmap is directional. It is not a release schedule, and items are not com
 - [ ] Community server configuration and administration.
 - [ ] Official server deployment model, if community demand and resources justify it.
 
-## Phase 7 — Solar System
+## Phase 7 — Solar System and industrial infrastructure
 
 - [ ] Additional planets and moons.
 - [ ] Hybrid real Solar System reference catalog with procedural visual layers.
@@ -85,6 +91,10 @@ This roadmap is directional. It is not a release schedule, and items are not com
 - [ ] Surface operations and landing systems.
 - [ ] Rovers, bases, and orbital stations.
 - [ ] Improved multi-body dynamics and long-duration mission support.
+- [ ] Modular satellite payloads and player-designed spacecraft infrastructure.
+- [ ] Orbital resource collection, depots, refineries, assembly, and servicing.
+- [ ] Orbital data-center modules with compute, storage, power, and thermal budgets.
+- [ ] Distributed workloads across ground and orbital compute nodes.
 
 ## Long-term direction — Interstellar space and procedural galaxy
 
