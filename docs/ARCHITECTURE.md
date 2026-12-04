@@ -247,3 +247,43 @@ Communication links should be derived from geometry and hardware: visibility/occ
 
 Orbital data centers should use workload abstractions with compute throughput, memory/storage capacity, power draw, heat rejection, network transfer requirements, queueing, and task dependencies. Real ML frameworks are not required for gameplay simulation.
 
+
+
+## 10. Hardware acceleration and adaptive compute
+
+SpaceSim should use the performance features available on the player's machine while remaining portable across supported CPU architectures and GPU vendors. Hardware acceleration is a runtime capability, not a requirement that every build target one specific processor.
+
+### CPU capability detection and dispatch
+
+- Detect the actual CPU instruction-set features at runtime, including the operating system's ability to preserve and restore the required extended register state.
+- On x86/x64, support a conservative baseline plus separately compiled optimized implementations where useful: SSE-family paths, AVX, AVX2, FMA3, and applicable AVX-512 subsets. Do not assume that every AVX-512 subfeature is present just because the CPU reports AVX-512.
+- Keep a safe baseline implementation that can run on every supported CPU. Select optimized kernels only after checking all required CPU and OS capabilities.
+- Isolate specialized instructions in dedicated translation units or compiler function multiversioning. Do not compile the entire application with an instruction-set target that would make startup fail on older CPUs.
+- Add architecture-specific implementations for other supported platforms where appropriate, such as ARM NEON and SVE, with a portable fallback.
+- Dispatch per computational kernel or subsystem, not with one global "fast CPU" switch. Different operations may benefit from different vector widths.
+- Benchmark real workloads. AVX-512 can reduce throughput on some processors because of frequency behavior or power limits; wider vectors are not automatically faster.
+- Record the selected implementation in diagnostics so users can understand which path is active.
+
+### GPU compute
+
+Use GPU compute for workloads that have enough parallel work to offset dispatch, synchronization, and data-transfer costs. Candidate workloads include large batches of independent particle/trajectory calculations, procedural terrain or atmosphere generation, visibility and signal-coverage analysis, and selected numerical kernels after validation.
+
+- Prefer a backend-independent compute abstraction where practical, with Vulkan compute as the initial implementation and Direct3D 12 support aligned with the renderer roadmap.
+- Keep CPU implementations for every required simulation operation so the game remains functional without a supported compute GPU.
+- Avoid repeatedly copying small or frequently changing simulation state between CPU and GPU.
+- Keep authoritative gameplay and network state on a clearly defined owner. GPU results used for authoritative simulation must have tested numerical error and deterministic/reproducibility rules; otherwise use GPU work for presentation, prediction, or non-authoritative acceleration.
+- Use asynchronous compute and explicit synchronization only when profiling demonstrates a benefit.
+- Do not assume a GPU is faster for small jobs, branch-heavy workloads, or tightly coupled rigid-body interactions.
+
+### Job system and heterogeneous scheduling
+
+The engine should expose a job system that can schedule work across CPU worker threads and supported accelerators without coupling simulation code to a specific vendor API. Jobs must declare dependencies, data ownership, and whether they require deterministic execution. CPU vectorization, multithreading, and GPU offload are complementary techniques, not interchangeable switches.
+
+### Build, testing, and user control
+
+- Ship portable baseline binaries and optional optimized CPU code paths in the same build where toolchains permit.
+- Never require users to know their CPU model or manually select AVX flags.
+- Provide an automatic mode and, for diagnostics/troubleshooting, a way to display or override the selected backend when safe.
+- Test each optimized kernel against the baseline using correctness tolerances appropriate to the operation.
+- Test startup and fallback behavior on CPUs without optional instruction sets, and test feature detection under virtual machines where exposed capabilities may differ.
+- Maintain performance benchmarks for representative orbital, procedural, communication, and rendering workloads. Optimize measured bottlenecks rather than maximizing instruction-set usage for its own sake.
