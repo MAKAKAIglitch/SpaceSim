@@ -70,13 +70,26 @@ Power and heat are shared constraints across all infrastructure:
 
 This makes orbital data centers and high-power transmitters require deliberate engineering rather than unlimited operation.
 
-## 7. Data-driven extensibility
+## 7. Deep-space probes and long-duration power
+
+Deep-space probes should be able to operate autonomously for long periods with limited communications windows and substantial signal propagation delay. A Voyager-inspired mission profile can demonstrate long-duration cruise, scheduled science observations, onboard data storage, antenna pointing, ground-station contact windows, and gradual degradation of available electrical power.
+
+Radioisotope power systems should be modeled as a distinct power-generation technology:
+- Thermal output follows the selected isotope's decay model and half-life.
+- Electrical output depends on conversion efficiency and system condition.
+- Waste heat and thermal rejection remain part of the spacecraft thermal budget.
+- Available power declines over mission time; subsystem loads may need scheduling or shutdown.
+- The fidelity level and isotope data source must be documented.
+
+This is a generic deep-space probe capability. Any named historical mission should use appropriately sourced public mission data and must not imply that a simplified gameplay model is an exact engineering reconstruction.
+
+## 8. Data-driven extensibility
 
 Parts, payloads, communication profiles, compute modules, and industrial equipment should be defined through versioned data files and exposed to Lua through a controlled API. Mods should be able to add new equipment classes without native C++ for ordinary content.
 
 Each module definition should declare units, mass properties, attachment interfaces, resource ports, power and thermal characteristics, operating limits, and compatibility.
 
-## 8. Development order
+## 9. Development order
 
 1. Build a single satellite with orbit, attitude, power, and one radio.
 2. Implement ground-station visibility, line of sight, link budget approximation, and signal delay.
