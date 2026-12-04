@@ -46,6 +46,18 @@ SpaceSim 0.0.1
 Development build — engine foundation initialized.
 ```
 
+## Configure without Ninja
+
+If Ninja is not installed, use another CMake generator. For example, with the default generator selected by CMake:
+
+```sh
+cmake -S . -B build -DSPACESIM_BUILD_TESTS=ON
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+On a single-configuration generator, the Debug configuration is selected during configure. On a multi-configuration generator such as Visual Studio, `--config Debug` selects the build configuration.
+
 ## Release build
 
 ```sh
