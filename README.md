@@ -71,6 +71,7 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 
 - [Project specification](docs/PROJECT_SPEC.md) — goals, scope, simulation requirements, and product direction.
 - [Space infrastructure](docs/SPACE_INFRASTRUCTURE.md) — satellites, networks, orbital industry, data centers, and deep-space power.
+- [Hardware acceleration](docs/HARDWARE_ACCELERATION.md) — runtime CPU feature detection, SIMD dispatch, multithreading, and GPU compute.
 - [System map and operations](docs/MAP_AND_OPERATIONS.md) — map navigation, object inspection, trajectories, and mission management.
 - [Architecture](docs/ARCHITECTURE.md) — proposed engine boundaries and technical constraints.
 - [Roadmap](docs/ROADMAP.md) — staged development plan.
