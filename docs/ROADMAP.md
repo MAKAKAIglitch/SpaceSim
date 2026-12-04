@@ -28,6 +28,10 @@ This roadmap is directional. It is not a release schedule, and items are not com
 - [ ] Coordinate frames and transformations.
 - [ ] Simulation clock and time control.
 - [ ] Celestial-body data model.
+- [ ] Deterministic generation core: master seed, stable sub-seeds, generator versioning.
+- [ ] Generate test star systems from constrained stellar and orbital parameters.
+- [ ] Prototype one procedural rocky planet and one gas giant.
+- [ ] Establish multi-resolution terrain data and on-demand generation.
 - [ ] Two-body orbital propagation and orbital elements.
 - [ ] Tests against known analytical/reference cases.
 - [ ] Camera-relative rendering and large-world precision strategy.
@@ -74,17 +78,21 @@ This roadmap is directional. It is not a release schedule, and items are not com
 ## Phase 7 — Solar System
 
 - [ ] Additional planets and moons.
+- [ ] Hybrid real Solar System reference catalog with procedural visual layers.
+- [ ] Procedural terrain, craters, atmospheres, clouds, and surface materials.
 - [ ] Atmosphere and aerodynamic models.
 - [ ] Interplanetary transfers.
 - [ ] Surface operations and landing systems.
 - [ ] Rovers, bases, and orbital stations.
 - [ ] Improved multi-body dynamics and long-duration mission support.
 
-## Long-term direction — Interstellar space
+## Long-term direction — Interstellar space and procedural galaxy
 
+- [ ] Hierarchical galaxy generation with coherent morphology and stellar populations.
+- [ ] On-demand generation and streaming of distant star systems.
 - [ ] Star-system data and navigation.
 - [ ] Interstellar propulsion and travel-time model.
-- [ ] Scalable simulation of distant systems.
+- [ ] Scalable simulation of distant systems using levels of detail and appropriate analytical models.
 - [ ] Exploration and infrastructure beyond the Solar System.
 
 Interstellar travel is a long-term ambition. It should be approached only after the Solar System simulation has a stable, well-tested foundation.
