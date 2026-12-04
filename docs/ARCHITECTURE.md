@@ -101,6 +101,20 @@ An Entity Component System may be used for runtime objects, but not every scient
 
 Parts, engines, propellants, celestial bodies, and scenarios should use versioned data definitions where practical. Runtime state should be separate from immutable definitions.
 
+### Map and object inspection
+
+The system/orbital map is a core client feature. It should consume simulation state through read-only presentation models rather than owning or modifying authoritative physics. It needs hierarchical navigation (local orbital neighborhood to Solar System), selectable objects, orbit/trajectory visualization, predicted positions at the selected simulation time, and an inspector for physical and subsystem state.
+
+Map rendering must remain useful across extreme scale differences. Use appropriate coordinate frames, camera-relative rendering, level of detail, and explicit transitions between map scales. Selection and displayed values must refer to stable simulation object identifiers, not renderer entity indices.
+
+### Spacecraft interiors
+
+Walkable interiors are a later layer built on the same spacecraft definition used by external geometry and subsystem simulation. Interior compartments, portals/hatches, collision geometry, interactable equipment, and crew movement should be separate from orbital propagation. Interior collision and movement use local rigid-body/world coordinates; the spacecraft's orbital state remains in the orbital simulation domain. Interior detail should be loaded only when relevant.
+
+### Propulsion and radioisotope power
+
+Keep propulsion models distinct from power-generation models. Nuclear thermal propulsion converts reactor heat into propellant exhaust; nuclear electric propulsion uses a reactor or other power source to feed an electric thruster; radioisotope power systems convert decay heat into electricity and do not provide thrust directly. Each model must expose mass, power/thermal flows, propellant or consumable use, operating limits, and documented fidelity assumptions. Decay models should use explicit isotope/half-life data and configurable simulation fidelity.
+
 ## 3. Networking architecture
 
 LAN and internet multiplayer should use the same application protocol. Discovery and connection establishment may differ, but gameplay state and validation rules should not.
