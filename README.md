@@ -6,7 +6,7 @@ SpaceSim aims to become a moddable, multiplayer space simulation in which player
 
 > **Project status: Early concept / pre-alpha.** The repository is being established in public. There is no playable release yet. The technical choices below are goals or proposals unless explicitly marked otherwise.
 
-[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Release plan](docs/RELEASE_PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Vision
 
@@ -74,7 +74,8 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 - [Hardware acceleration](docs/HARDWARE_ACCELERATION.md) — runtime CPU feature detection, SIMD dispatch, multithreading, and GPU compute.
 - [System map and operations](docs/MAP_AND_OPERATIONS.md) — map navigation, object inspection, trajectories, and mission management.
 - [Architecture](docs/ARCHITECTURE.md) — proposed engine boundaries and technical constraints.
-- [Roadmap](docs/ROADMAP.md) — staged development plan.
+- [Release plan](docs/RELEASE_PLAN.md) — version-by-version milestones and acceptance criteria from 0.0.1 to 1.0.0.
+- [Roadmap](docs/ROADMAP.md) — technical work across engine and simulation modules.
 - [Contributing guide](CONTRIBUTING.md) — how to participate.
 - [Governance](GOVERNANCE.md) — how decisions and reviews work.
 - [Security policy](SECURITY.md) — responsible vulnerability reporting.
