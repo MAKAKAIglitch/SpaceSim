@@ -247,5 +247,3 @@ Communication links should be derived from geometry and hardware: visibility/occ
 
 Orbital data centers should use workload abstractions with compute throughput, memory/storage capacity, power draw, heat rejection, network transfer requirements, queueing, and task dependencies. Real ML frameworks are not required for gameplay simulation.
 
-## 10. Procedural universe architecture
-
