@@ -1,1 +1,77 @@
 # SpaceSim
+
+**An open-source, realistic spaceflight simulation and game engine built with C++.**
+
+SpaceSim aims to become a moddable, multiplayer space simulation in which players design, build, launch, operate, and maintain spacecraft and the infrastructure around them — from launch vehicles and satellites to communication relays, stations, surface bases, and eventually interstellar missions.
+
+> **Project status: Early concept / pre-alpha.** The repository is being established in public. There is no playable release yet. The technical choices below are goals or proposals unless explicitly marked otherwise.
+
+[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
+## Vision
+
+SpaceSim is inspired by the engineering depth and freedom of Kerbal Space Program, with a stronger focus on realistic spaceflight, communications, navigation, spacecraft systems, and long-term space infrastructure.
+
+- **Vehicle engineering:** modular rockets and spacecraft, propulsion, propellants, staging, mass properties, power, thermal management, and optional failure modes.
+- **Orbital mechanics:** launches, orbit changes, rendezvous, docking, re-entry, multi-body effects, and interplanetary transfers.
+- **Connected space infrastructure:** satellites, relay networks, ground stations, navigation systems, signal visibility, and communication blackouts.
+- **A complete Solar System:** planets, moons, atmospheres, surfaces, and deep-space missions.
+- **Long-term exploration:** stations, bases, rovers, resource systems, and eventually interstellar travel.
+- **Multiplayer:** cooperative sessions and persistent worlds, over LAN or the internet.
+- **Modding:** Lua scripting and data-driven content, with documented APIs.
+- **Open development:** public source code, issues, discussions, pull requests, and community-operated servers.
+
+## Current technical direction
+
+These are project-level intentions, not claims that the systems already exist:
+
+| Area | Direction |
+| --- | --- |
+| Main language | C++20 baseline |
+| Build system | CMake |
+| Graphics APIs | Vulkan first; Direct3D 12 as an additional Windows backend |
+| Platforms | Windows first; keep Linux support in the architecture |
+| Rendering architecture | Backend-independent rendering interface (RHI) |
+| Modding | Lua, with a versioned and sandboxed API |
+| Multiplayer | Shared protocol for LAN and internet play |
+| Servers | Dedicated server, official and community-hosted worlds |
+| License | MIT |
+
+Third-party libraries will be selected deliberately after checking maintenance, platform support, security history, and licenses. See [Architecture](docs/ARCHITECTURE.md).
+
+## Development principles
+
+1. **Simulation before spectacle.** Important systems should have coherent, testable models.
+2. **Explicit units and coordinate systems.** SI units, large-world precision, and clear conversions are foundational.
+3. **Client and server share simulation rules.** Multiplayer must not be a late add-on.
+4. **Open formats and documented interfaces.** Saves, mods, and tools should not depend on private services.
+5. **Modularity without needless fragmentation.** Keep the initial project understandable; split repositories only when there is a concrete reason.
+6. **Community contributions are welcome.** Ideas, bug reports, documentation, tests, and code are all valuable.
+
+## Getting involved
+
+The project is at an early stage, so discussion and design feedback are especially useful.
+
+- Found a problem? [Open a bug report](https://github.com/MAKAKAIglitch/SpaceSim/issues/new?template=bug_report.yml).
+- Have an idea? [Open a feature proposal](https://github.com/MAKAKAIglitch/SpaceSim/issues/new?template=feature_request.yml).
+- Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
+- Want to discuss a design decision? Use [GitHub Discussions](https://github.com/MAKAKAIglitch/SpaceSim/discussions) if enabled, or start an issue.
+
+Contributions from first-time contributors are welcome. You do not need to ask permission before opening a PR. Please keep changes focused and explain the problem they solve. All contributions are reviewed; opening a PR does not guarantee that it will be merged.
+
+## Project documents
+
+- [Project specification](docs/PROJECT_SPEC.md) — goals, scope, simulation requirements, and product direction.
+- [Architecture](docs/ARCHITECTURE.md) — proposed engine boundaries and technical constraints.
+- [Roadmap](docs/ROADMAP.md) — staged development plan.
+- [Contributing guide](CONTRIBUTING.md) — how to participate.
+- [Governance](GOVERNANCE.md) — how decisions and reviews work.
+- [Security policy](SECURITY.md) — responsible vulnerability reporting.
+
+## License
+
+The project source code is released under the [MIT License](LICENSE). Third-party components retain their own licenses. Any future assets or bundled content will have their licensing stated separately.
+
+---
+
+SpaceSim is an independent open-source project and is not affiliated with or endorsed by Squad, NASA, ESA, or any other organization mentioned in project discussions.
