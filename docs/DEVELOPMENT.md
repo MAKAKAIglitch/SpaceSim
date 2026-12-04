@@ -8,7 +8,7 @@ This guide covers the current `0.0.1` foundation. SpaceSim currently has a C++20
 - A C++20-capable compiler:
   - Windows: Visual Studio 2022 (MSVC) or a recent MinGW-w64 toolchain.
   - Linux: GCC 11+ or Clang 13+.
-- Ninja, when using the included CMake presets.
+- Ninja, when using the included CMake presets. Alternatively, configure with any supported CMake generator using the manual commands below.
 
 No third-party C++ libraries are required for this milestone.
 
