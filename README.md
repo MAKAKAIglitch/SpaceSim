@@ -6,7 +6,7 @@ SpaceSim aims to become a moddable, multiplayer space simulation in which player
 
 > **Project status: Early concept / pre-alpha.** The repository is being established in public. There is no playable release yet. The technical choices below are goals or proposals unless explicitly marked otherwise.
 
-[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Vision
 
@@ -15,7 +15,8 @@ SpaceSim is inspired by the engineering depth and freedom of Kerbal Space Progra
 - **Vehicle engineering:** modular rockets and spacecraft, propulsion, propellants, staging, mass properties, power, thermal management, and optional failure modes.
 - **Orbital mechanics:** launches, orbit changes, rendezvous, docking, re-entry, multi-body effects, and interplanetary transfers.
 - **Connected space infrastructure:** satellites, relay networks, ground stations, navigation systems, signal visibility, and communication blackouts.
-- **A complete Solar System:** planets, moons, atmospheres, surfaces, and deep-space missions.
+- **Procedural universe:** distinctive planets and star systems generated from reproducible seeds, with a long-term goal of a structured procedural galaxy.
+- **A complete Solar System:** reference-based astronomical data combined with procedural terrain, atmospheres, clouds, and surface detail.
 - **Long-term exploration:** stations, bases, rovers, resource systems, and eventually interstellar travel.
 - **Multiplayer:** cooperative sessions and persistent worlds, over LAN or the internet.
 - **Modding:** Lua scripting and data-driven content, with documented APIs.
@@ -32,6 +33,7 @@ These are project-level intentions, not claims that the systems already exist:
 | Graphics APIs | Vulkan first; Direct3D 12 as an additional Windows backend |
 | Platforms | Windows first; keep Linux support in the architecture |
 | Rendering architecture | Backend-independent rendering interface (RHI) |
+| World generation | Deterministic, seed-based planets and star systems; hierarchical galaxy generation |
 | Modding | Lua, with a versioned and sandboxed API |
 | Multiplayer | Shared protocol for LAN and internet play |
 | Servers | Dedicated server, official and community-hosted worlds |
