@@ -64,6 +64,7 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 ## Project documents
 
 - [Project specification](docs/PROJECT_SPEC.md) — goals, scope, simulation requirements, and product direction.
+- [Space infrastructure](docs/SPACE_INFRASTRUCTURE.md) — satellites, networks, orbital industry, and data centers.
 - [Architecture](docs/ARCHITECTURE.md) — proposed engine boundaries and technical constraints.
 - [Roadmap](docs/ROADMAP.md) — staged development plan.
 - [Contributing guide](CONTRIBUTING.md) — how to participate.
