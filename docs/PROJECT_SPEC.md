@@ -32,6 +32,8 @@ Parts should be data-driven where practical. Lua should extend behavior through 
 
 The simulation should cover launches, orbital insertion, orbit changes, rendezvous, docking, atmospheric entry, descent, landing, transfers between planets and moons, and perturbations or multi-body effects at an appropriate level of fidelity.
 
+Long-term propulsion families may include chemical, electric, nuclear thermal, and nuclear electric propulsion. Each must have a distinct physical model and explicit mass, energy, propellant, thermal, and operating constraints. Radioisotope power systems are separate from propulsion: radioactive decay supplies heat that can be converted into electricity, but does not directly produce thrust.
+
 The simulation should use explicit units and well-defined reference frames. SI units are the default internal convention. Precision requirements must be considered separately for orbital state, local rigid-body simulation, and rendering.
 
 Physical credibility and performance are joint requirements. The engine should use appropriate models and update rates for each domain: high-fidelity dynamics for active vehicles and critical operations; efficient analytical or reduced-order models for distant and unattended objects; event-driven updates for infrequent events such as contact windows and subsystem mode changes. Rendering frequency must not determine the physics timestep. Accuracy, numerical stability, conservation behavior, and performance budgets must be measured with automated tests and profiling. The project should not promise maximum fidelity for every object at all times, which would be computationally wasteful and physically unnecessary.
@@ -46,6 +48,8 @@ Propulsion options may eventually include chemical, electric, nuclear thermal, a
 Planned systems include propulsion and propellant management, electrical generation and distribution, thermal control, attitude determination and control, onboard computers and automation, sensors and navigation, communications equipment, and payloads.
 
 The depth of each subsystem can be configurable so players can choose between a lighter experience and a more demanding simulation.
+
+Long-term, crewed spacecraft and stations should support traversable interiors. Interior compartments, corridors, hatches, airlocks, and interactable equipment should correspond to the vehicle's actual modular design. Interior movement and collision are a local gameplay simulation domain; they must remain connected to the same spacecraft mass, power, thermal, and other subsystem state. Walkable interiors are not required for the first orbital prototype.
 
 ### 2.4 Communications and infrastructure
 
@@ -174,16 +178,23 @@ The first playable milestone does not need the entire galaxy or a complete proce
 
 The first goal is a small, technically sound vertical slice that proves the core architecture.
 
-## 8. First vertical-slice target
+## 8. First vertical-slice target — Earth Orbital Sandbox
+
+The first major playable target is a polished, coherent Earth–Moon simulation, with the Sun providing illumination and the gravitational/reference context needed for the initial scene. The first release should focus on a small number of systems implemented well rather than a broad but shallow Solar System.
+
+The system map is a primary interface, not a decorative secondary screen. Players should be able to navigate from the Earth–Moon neighborhood toward the wider Solar System, select any known object, inspect its state, and see its orbit or trajectory.
 
 A useful first vertical slice should eventually demonstrate:
 
-1. A small scene containing Earth and the Moon, with an initial procedural planet test scene.
-2. A basic vehicle editor with a few modular parts.
-3. A launch vehicle that can launch and reach a stable orbit.
-4. A map or orbital view that displays the vehicle's orbit.
-5. A simple spacecraft radio and ground-station visibility model.
-6. Save/load of a local simulation.
-7. Automated tests for units, coordinate transforms, and orbital calculations.
+1. Sun, Earth, and Moon with coherent reference data, scale strategy, rotation, illumination, and orbital motion.
+2. A hierarchical map with zoom, time controls, object selection, orbit paths, and predicted positions.
+3. At least one controllable satellite with inspectable orbital state and basic subsystem status.
+4. An object inspector showing identity/type, reference frame, position, velocity, orbital elements, mass, power state, and available equipment data.
+5. A minimal launch/vehicle workflow or a predefined satellite deployment scenario.
+6. Basic ground-station visibility and a simple radio link with propagation delay.
+7. Save/load of the local world, including simulation time and spacecraft state.
+8. Automated tests for units, coordinate transforms, time handling, and orbital calculations.
+
+The first slice does not require walkable interiors, nuclear propulsion, a complete radio-frequency engineering model, full Solar System surface exploration, or multiplayer. These remain architectural and roadmap goals.
 
 This is a target for planning, not a claim that these features are implemented.
