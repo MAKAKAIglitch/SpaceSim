@@ -4,7 +4,7 @@
 
 SpaceSim aims to become a moddable, multiplayer space simulation in which players design, build, launch, operate, and maintain spacecraft and the infrastructure around them — from launch vehicles and satellites to communication relays, stations, surface bases, and eventually interstellar missions.
 
- > **Project status: 0.0.1 foundation in progress.** The repository now contains a minimal C++20/CMake executable and a smoke test. There is no playable game yet; renderer and simulation work have not started.
+> **Project status: 0.0.1 foundation in progress.** The repository now contains a minimal C++20/CMake executable and a smoke test. There is no playable game yet; renderer and simulation work have not started.
 
 [Русская версия](README.ru.md) · [Build instructions](docs/DEVELOPMENT.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Release plan](docs/RELEASE_PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
