@@ -38,6 +38,11 @@ Physical credibility and performance are joint requirements. The engine should u
 
 ### 2.3 Spacecraft systems
 
+Spacecraft are intended to be more than external models. Long-term, suitably designed crewed vehicles and stations should have traversable interiors: compartments, corridors, equipment, hatches, airlocks, and interactable onboard systems. Interior layout should correspond to the vehicle's modular construction and remain consistent with its mass, power, thermal, and life-support systems where those systems are simulated. Walking inside a spacecraft is a later gameplay layer; it is not part of the first orbital prototype.
+
+Propulsion options may eventually include chemical, electric, nuclear thermal, and nuclear electric systems, each with distinct engineering constraints and operating characteristics. Radioisotope power systems are power sources, not propulsion engines: their thermal/electrical output should be modeled separately from nuclear propulsion. Advanced systems are long-term goals and must be introduced with documented physical assumptions and validation.
+
+
 Planned systems include propulsion and propellant management, electrical generation and distribution, thermal control, attitude determination and control, onboard computers and automation, sensors and navigation, communications equipment, and payloads.
 
 The depth of each subsystem can be configurable so players can choose between a lighter experience and a more demanding simulation.
