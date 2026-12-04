@@ -34,6 +34,11 @@ SpaceSim/
 │   ├── Power/
 │   ├── Thermal/
 │   ├── Communications/
+│   ├── PowerSystems/
+│   ├── ThermalSystems/
+│   ├── ResourceSystems/
+│   ├── IndustrialSystems/
+│   ├── DistributedComputing/
 │   ├── CelestialBodies/
 │   └── ProceduralGeneration/ # seeds, systems, planets, terrain, galaxy
 ├── Game/
@@ -148,7 +153,7 @@ Each ADR should contain context and problem, options considered, decision and ra
 
 Open questions should be discussed publicly before they become expensive implementation constraints.
 
-## 7. Procedural universe architecture
+## 10. Procedural universe architecture
 
 Procedural generation is a foundational engine/simulation capability, not a late visual effect. Keep generation data and rules separate from rendering and live simulation.
 
@@ -177,3 +182,56 @@ Do not instantiate or fully simulate the entire galaxy. Keep distant systems as 
 ### Testing
 
 Test deterministic output, stable sub-seeds, physical constraints, order-independent region generation, save/load compatibility, and memory/performance budgets. Procedural output should be reproducible across supported platforms to the extent required by multiplayer; serialize authoritative generated definitions where strict cross-platform floating-point determinism cannot be guaranteed.
+
+## 8. Fidelity and performance strategy
+
+The goal is high physical credibility with predictable performance, not maximum numerical detail for every object at every moment. Fidelity must be selected by physical scale, gameplay relevance, and error tolerance.
+
+### Separate simulation domains
+
+- **Orbital propagation:** analytical or high-order numerical propagation for spacecraft and celestial motion, with explicit force models and configurable perturbations.
+- **Local dynamics:** fixed-step rigid-body simulation for nearby vehicles, joints, collisions, and construction.
+- **Subsystem models:** power, thermal, propulsion, attitude control, communications, and resource processing update at rates appropriate to their dynamics.
+- **Network simulation:** links, routing, queues, and signal propagation are event-driven or ticked at a suitable rate, not evaluated every render frame.
+- **Distant universe:** compact catalog data and analytical/statistical approximations; promote objects to higher fidelity when they become relevant.
+- **Rendering:** interpolates simulation state and never dictates the authoritative physics timestep.
+
+### Accuracy and numerical stability
+
+Use SI units, explicit reference frames, documented integrators, bounded timesteps where required, and automated tests against analytical or trusted reference cases. Select double precision for orbital and large-world state where needed. Keep local physics coordinates near the active vehicle or interaction region.
+
+Conservation properties, integration error, collision stability, and reproducibility must be measured. "Realistic" does not mean blindly using the most expensive solver; it means choosing a model whose assumptions and error are understood.
+
+### Performance principles
+
+- Fixed or controlled simulation steps for dynamics that require them; decouple them from rendering frequency.
+- Event-driven updates for contact windows, network state changes, subsystem mode changes, and other infrequent events.
+- Adaptive update rates and fidelity based on distance, activity, and required accuracy.
+- Spatial partitioning and broad-phase collision filtering.
+- Multithreading only across tasks with clear ownership and deterministic boundaries.
+- Data-oriented layouts and profiling before low-level optimization.
+- Cache derived data such as visibility windows and link geometry with explicit invalidation.
+- Avoid simulating every star, satellite subsystem, or network packet at full detail when it cannot affect gameplay.
+
+### Fidelity tiers
+
+A configurable fidelity policy may define:
+1. **Active:** full relevant dynamics and subsystem detail near the player or during critical operations.
+2. **Operational:** accurate orbital state and essential power, thermal, communication, and resource budgets for active infrastructure.
+3. **Background:** analytical propagation and aggregated subsystem/network behavior for distant or unattended assets.
+4. **Catalog:** static or slowly updated generated/reference records for remote systems.
+
+Transitions between tiers must preserve state and avoid visible discontinuities. The server remains authoritative in multiplayer.
+
+## 9. Space infrastructure systems
+
+Communications, power, thermal control, resource processing, and distributed computing are separate simulation modules connected by explicit interfaces.
+
+A satellite or station should be assembled from data-driven modules with declared mass properties, attachment interfaces, electrical loads/generation, heat generation/rejection, data ports, operating limits, and failure modes where enabled.
+
+Communication links should be derived from geometry and hardware: visibility/occultation, antenna pointing and gain, frequency, bandwidth, transmit power, receiver characteristics, path loss, noise/interference abstractions, data rate, and propagation delay. Network routing, queueing, handovers, and outages should be modeled separately from the physical link.
+
+Orbital data centers should use workload abstractions with compute throughput, memory/storage capacity, power draw, heat rejection, network transfer requirements, queueing, and task dependencies. Real ML frameworks are not required for gameplay simulation.
+
+## 10. Procedural universe architecture
+
