@@ -6,7 +6,8 @@ SpaceSim задуман как реалистичный, расширяемый 
 
 > **Статус проекта: концепция / pre-alpha.** Разработка начинается публично. Играбельного релиза пока нет. Описанные технологии и функции являются целями или предварительными решениями, если отдельно не указано обратное.
 
-[English README](README.md) · [Спецификация](docs/PROJECT_SPEC.md) · [Процедурная Вселенная](docs/PROCEDURAL_UNIVERSE.md) · [Космическая инфраструктура](docs/SPACE_INFRASTRUCTURE.md) · [Карта и управление миссиями](docs/MAP_AND_OPERATIONS.md) · [Архитектура](docs/ARCHITECTURE.md) · [План разработки](docs/ROADMAP.md) · [Как помочь](CONTRIBUTING.md)
+[English README](README.md) · [Спецификация](docs/PROJECT_SPEC.md) · [Процедурная Вселенная](docs/PROCEDURAL_UNIVERSE.md) · [Космическая инфраструктура](docs/SPACE_INFRASTRUCTURE.md) · [Карта и управление миссиями](docs/MAP_AND_OPERATIONS.md) · [Архитектура](docs/ARCHITECTURE.md) · [План версий](docs/RELEASE_PLAN.md) · [Технический план](docs/ROADMAP.md) · [Как помочь](CONTRIBUTING.md)
+
 - [Аппаратное ускорение](docs/HARDWARE_ACCELERATION.md) — обнаружение возможностей CPU, SIMD, многопоточность и вычисления на GPU.
 
 ## Идея
