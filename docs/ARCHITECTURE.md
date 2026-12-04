@@ -146,3 +146,33 @@ Significant choices should be recorded as short Architecture Decision Records (A
 Each ADR should contain context and problem, options considered, decision and rationale, consequences and migration implications, date, and status (proposed, accepted, superseded).
 
 Open questions should be discussed publicly before they become expensive implementation constraints.
+
+## 7. Procedural universe architecture
+
+Procedural generation is a foundational engine/simulation capability, not a late visual effect. Keep generation data and rules separate from rendering and live simulation.
+
+Proposed logical responsibilities:
+
+- **Generation Core:** master seeds, stable identifiers, deterministic sub-seeds, generator versions, and reproducible random streams.
+- **Astronomical Generation:** stars, stellar populations, planetary systems, orbital layouts, moons, rings, and small-body populations.
+- **Planet Generation:** physical parameters, composition, atmosphere, surface layers, terrain, craters, and regional data.
+- **Galaxy Generation:** hierarchical galaxy morphology, stellar spatial distributions, and compact distant-star catalogs.
+- **Streaming and Cache:** on-demand generation, spatial indexing, multi-resolution data, and cache invalidation keyed by seed/version/content.
+- **Reference Catalog:** curated astronomical parameters for real Solar System bodies, kept distinct from generated fictional data.
+- **Validation:** physical-range checks, consistency constraints, deterministic tests, and generation diagnostics.
+
+### Hybrid reference and procedural content
+
+Real astronomical reference values should remain authoritative where the game claims to represent a known body or orbit. Procedural generation can provide terrain, surface detail, clouds, and deliberately alternate interpretations. Fictional analogues and generated systems must be identified as generated content; they must not be presented as exact copies or scientific measurements of real objects.
+
+### Determinism and multiplayer
+
+Derive independent random streams from stable identifiers, not from mutable global random state or iteration order. Generation results must not change based on which region was loaded first or which worker thread handled it. Store the master seed, generator version, and relevant mod/content versions in world metadata. The server is authoritative for shared generated content; clients must verify compatible generator and content versions before joining.
+
+### Large-world performance
+
+Do not instantiate or fully simulate the entire galaxy. Keep distant systems as compact records and generate detail on demand. Use hierarchical coordinates and level of detail for distant stars, planets, and terrain. Visual detail generation must not alter authoritative orbital state. Distant objects may use lower-fidelity analytical or statistical simulation until they become relevant to active gameplay.
+
+### Testing
+
+Test deterministic output, stable sub-seeds, physical constraints, order-independent region generation, save/load compatibility, and memory/performance budgets. Procedural output should be reproducible across supported platforms to the extent required by multiplayer; serialize authoritative generated definitions where strict cross-platform floating-point determinism cannot be guaranteed.
