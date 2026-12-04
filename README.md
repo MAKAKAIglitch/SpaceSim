@@ -19,7 +19,7 @@ SpaceSim is inspired by the engineering depth and freedom of Kerbal Space Progra
 - **Long-term exploration:** stations, bases, rovers, resource systems, and eventually interstellar travel.
 - **Multiplayer:** cooperative sessions and persistent worlds, over LAN or the internet.
 - **Modding:** Lua scripting and data-driven content, with documented APIs.
-- **Open development:** public source code, issues, discussions, pull requests, and community-operated servers.
+- **Open development:** public source code, issues, pull requests, and community-operated servers.
 
 ## Current technical direction
 
@@ -55,7 +55,7 @@ The project is at an early stage, so discussion and design feedback are especial
 - Found a problem? [Open a bug report](https://github.com/MAKAKAIglitch/SpaceSim/issues/new?template=bug_report.yml).
 - Have an idea? [Open a feature proposal](https://github.com/MAKAKAIglitch/SpaceSim/issues/new?template=feature_request.yml).
 - Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
-- Want to discuss a design decision? Use [GitHub Discussions](https://github.com/MAKAKAIglitch/SpaceSim/discussions) if enabled, or start an issue.
+- Want to discuss a design decision? Open an issue with the proposal and trade-offs.
 
 Contributions from first-time contributors are welcome. You do not need to ask permission before opening a PR. Please keep changes focused and explain the problem they solve. All contributions are reviewed; opening a PR does not guarantee that it will be merged.
 
