@@ -69,6 +69,8 @@ The first implementation can use a simplified, documented link model. More detai
 
 Long-term communications gameplay includes player-designed relay constellations, Starlink-like orbital internet, inter-satellite RF and optical links, ground gateways, routing, queues, congestion, handovers, store-and-forward, and end-to-end latency. Coverage and capacity must emerge from orbital geometry and equipment rather than an arbitrary coverage-radius statistic.
 
+Deep-space probes should support long-duration autonomous operation, onboard data storage, scheduled observations, delayed radio communication, and limited ground-station contact windows. A Voyager-inspired probe scenario can demonstrate these systems together with a radioisotope power source whose available electrical output gradually declines over mission time. This is a generic gameplay capability, not a claim to reproduce a historical spacecraft's exact engineering design.
+
 ### 2.5 Player-built space infrastructure
 
 Players should be able to design and operate their own satellites and orbital installations from modular, data-driven components. Planned infrastructure includes:
