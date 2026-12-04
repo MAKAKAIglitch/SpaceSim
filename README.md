@@ -4,9 +4,9 @@
 
 SpaceSim aims to become a moddable, multiplayer space simulation in which players design, build, launch, operate, and maintain spacecraft and the infrastructure around them — from launch vehicles and satellites to communication relays, stations, surface bases, and eventually interstellar missions.
 
-> **Project status: Early concept / pre-alpha.** The repository is being established in public. There is no playable release yet. The technical choices below are goals or proposals unless explicitly marked otherwise.
+ > **Project status: 0.0.1 foundation in progress.** The repository now contains a minimal C++20/CMake executable and a smoke test. There is no playable game yet; renderer and simulation work have not started.
 
-[Русская версия](README.ru.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Release plan](docs/RELEASE_PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Русская версия](README.ru.md) · [Build instructions](docs/DEVELOPMENT.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Release plan](docs/RELEASE_PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Vision
 
@@ -55,6 +55,18 @@ Third-party libraries will be selected deliberately after checking maintenance, 
 4. **Open formats and documented interfaces.** Saves, mods, and tools should not depend on private services.
 5. **Modularity without needless fragmentation.** Keep the initial project understandable; split repositories only when there is a concrete reason.
 6. **Community contributions are welcome.** Ideas, bug reports, documentation, tests, and code are all valuable.
+
+## Build the current foundation
+
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for requirements and commands. The quick path with CMake and Ninja is:
+
+```sh
+cmake --preset default
+cmake --build --preset default
+ctest --preset default
+```
+
+This currently builds the command-line foundation and runs the version smoke test; it does not launch a graphical game yet.
 
 ## Getting involved
 
