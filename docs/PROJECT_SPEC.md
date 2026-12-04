@@ -34,6 +34,8 @@ The simulation should cover launches, orbital insertion, orbit changes, rendezvo
 
 The simulation should use explicit units and well-defined reference frames. SI units are the default internal convention. Precision requirements must be considered separately for orbital state, local rigid-body simulation, and rendering.
 
+Physical credibility and performance are joint requirements. The engine should use appropriate models and update rates for each domain: high-fidelity dynamics for active vehicles and critical operations; efficient analytical or reduced-order models for distant and unattended objects; event-driven updates for infrequent events such as contact windows and subsystem mode changes. Rendering frequency must not determine the physics timestep. Accuracy, numerical stability, conservation behavior, and performance budgets must be measured with automated tests and profiling. The project should not promise maximum fidelity for every object at all times, which would be computationally wasteful and physically unnecessary.
+
 ### 2.3 Spacecraft systems
 
 Planned systems include propulsion and propellant management, electrical generation and distribution, thermal control, attitude determination and control, onboard computers and automation, sensors and navigation, communications equipment, and payloads.
