@@ -1,9 +1,6 @@
-#include "spacesim/core/version.hpp"
-
-#include <iostream>
+#include "application.hpp"
 
 int main() {
-    std::cout << "SpaceSim " << spacesim::core::version_string() << '\n';
-    std::cout << "Development build — engine foundation initialized.\n";
-    return 0;
+    spacesim::app::Application application;
+    return application.run();
 }
