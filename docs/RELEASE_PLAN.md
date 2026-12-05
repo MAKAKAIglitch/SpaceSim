@@ -66,7 +66,7 @@ This sequence is a planning baseline, not a promise that every item will remain 
 - Keyboard/mouse input abstraction.
 - Logging, configuration, and error reporting.
 - Frame timing and basic performance counters.
-- Developer diagnostics overlay.
+- Basic developer diagnostics in the window title (event-loop FPS and average frame interval).
 - Clean separation between platform code and engine code.
 
 **Acceptance criteria:** the application opens, responds to input, reports errors usefully, and exits cleanly.
