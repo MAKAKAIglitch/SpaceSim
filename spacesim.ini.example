@@ -1,0 +1,5 @@
+# Copy this file to spacesim.ini and edit the values.
+window_width=1280
+window_height=720
+window_resizable=true
+show_diagnostics=false
