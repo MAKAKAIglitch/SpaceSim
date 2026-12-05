@@ -87,6 +87,7 @@ bool Window::create(const WindowConfig& config, std::string& error) {
     }
 
     handle_ = window;
+    SDL_SetWindowMinimumSize(window, 640, 360);
     SDL_GetWindowSize(window, &width_, &height_);
     SDL_GetWindowSizeInPixels(window, &pixel_width_, &pixel_height_);
     return true;
