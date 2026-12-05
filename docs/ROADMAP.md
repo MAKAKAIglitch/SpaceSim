@@ -16,13 +16,14 @@ This roadmap is directional. It is not a release schedule, and items are not com
 
 ## Phase 1 — Engine foundation
 
-- [ ] Application lifecycle, logging, configuration, and error handling.
-- [ ] Window and input layer.
+- [x] Application lifecycle, logging, configuration, and error handling (initial implementation).
+- [x] Window and keyboard/mouse input layer (SDL3-backed, engine-facing API is SDL-independent).
 - [ ] Minimal renderer using Vulkan.
 - [ ] RHI boundary that can support a Direct3D 12 backend.
 - [ ] Asset loading and basic resource management.
 - [ ] Developer UI and diagnostics.
-- [ ] Unit-test and integration-test foundations.
+- [x] Initial core and input-state unit-test foundation.
+- [ ] Integration-test foundation and CI build matrix.
 
 ## Phase 2 — Simulation foundation
 
