@@ -87,7 +87,8 @@ bool Window::create(const WindowConfig& config, std::string& error) {
     }
 
     handle_ = window;
-    SDL_GetWindowSizeInPixels(window, &width_, &height_);
+    SDL_GetWindowSize(window, &width_, &height_);
+    SDL_GetWindowSizeInPixels(window, &pixel_width_, &pixel_height_);
     return true;
 }
 
@@ -133,14 +134,21 @@ void Window::poll_events(InputState& input, bool& should_close) {
         case SDL_EVENT_WINDOW_FOCUS_LOST:
             input.release_all();
             break;
+        case SDL_EVENT_WINDOW_RESIZED:
+            if (handle_ != nullptr &&
+                event.window.windowID == SDL_GetWindowID(
+                    static_cast<SDL_Window*>(handle_))) {
+                SDL_GetWindowSize(static_cast<SDL_Window*>(handle_), &width_, &height_);
+            }
+            break;
         case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
             if (handle_ != nullptr &&
                 event.window.windowID == SDL_GetWindowID(
                     static_cast<SDL_Window*>(handle_))) {
                 SDL_GetWindowSizeInPixels(
                     static_cast<SDL_Window*>(handle_),
-                    &width_,
-                    &height_);
+                    &pixel_width_,
+                    &pixel_height_);
             }
             break;
         default:
@@ -163,6 +171,14 @@ int Window::width() const noexcept {
 
 int Window::height() const noexcept {
     return height_;
+}
+
+int Window::pixel_width() const noexcept {
+    return pixel_width_;
+}
+
+int Window::pixel_height() const noexcept {
+    return pixel_height_;
 }
 
 bool Window::is_open() const noexcept {
