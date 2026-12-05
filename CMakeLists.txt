@@ -10,8 +10,8 @@ option(SPACESIM_BUILD_TESTS "Build SpaceSim tests" ON)
 
 include(FetchContent)
 
-# SDL3 is pinned to a stable release. Build only the subsystems currently used
-# by the application shell; keep the dependency static and source-based.
+# SDL3 is pinned to an official release archive and SHA-256. Build only the
+# subsystems currently used by the application shell as a static library.
 set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
