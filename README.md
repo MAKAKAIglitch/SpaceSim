@@ -4,7 +4,7 @@
 
 SpaceSim aims to become a moddable, multiplayer space simulation in which players design, build, launch, operate, and maintain spacecraft and the infrastructure around them — from launch vehicles and satellites to communication relays, stations, surface bases, and eventually interstellar missions.
 
-> **Project status: 0.0.1 foundation in progress.** The repository now contains a minimal C++20/CMake executable and a smoke test. There is no playable game yet; renderer and simulation work have not started.
+> **Project status: 0.0.2 application shell in progress.** The repository now contains a C++20/CMake application shell with an SDL3 window, keyboard/mouse input, logging, settings, and basic frame diagnostics. The Vulkan renderer and simulation have not started.
 
 [Русская версия](README.ru.md) · [Build instructions](docs/DEVELOPMENT.md) · [Project specification](docs/PROJECT_SPEC.md) · [Procedural universe](docs/PROCEDURAL_UNIVERSE.md) · [Architecture](docs/ARCHITECTURE.md) · [Release plan](docs/RELEASE_PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
@@ -66,7 +66,7 @@ cmake --build --preset default
 ctest --preset default
 ```
 
-This currently builds the command-line foundation and runs the version smoke test; it does not launch a graphical game yet.
+This builds the SDL3-based application shell and runs core tests. It opens a native window, but does not render a 3D scene yet.
 
 ## Getting involved
 
@@ -89,6 +89,7 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 - [Release plan](docs/RELEASE_PLAN.md) — version-by-version milestones and acceptance criteria from 0.0.1 to 1.0.0.
 - [Roadmap](docs/ROADMAP.md) — technical work across engine and simulation modules.
 - [Contributing guide](CONTRIBUTING.md) — how to participate.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — dependency versions and licenses.
 - [Governance](GOVERNANCE.md) — how decisions and reviews work.
 - [Security policy](SECURITY.md) — responsible vulnerability reporting.
 
