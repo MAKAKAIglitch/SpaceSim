@@ -97,8 +97,9 @@ if(SPACESIM_BUILD_TESTS)
         tests/test_version.cpp
         tests/test_input.cpp
         tests/test_settings.cpp
+        src/platform/input.cpp
     )
-    target_link_libraries(spacesim_tests PRIVATE spacesim_platform)
+    target_link_libraries(spacesim_tests PRIVATE spacesim_core)
     target_compile_features(spacesim_tests PRIVATE cxx_std_20)
     set_target_properties(spacesim_tests PROPERTIES CXX_EXTENSIONS OFF)
     spacesim_enable_warnings(spacesim_tests)
