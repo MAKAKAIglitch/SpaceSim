@@ -1,16 +1,24 @@
 # Development setup
 
-This guide covers the current `0.0.1` foundation. SpaceSim currently has a C++20 core-library skeleton, a small executable, and one smoke test. Rendering, simulation, and game features are not implemented yet.
+This guide covers the SpaceSim `0.0.2` application-shell milestone.
 
 ## Requirements
 
 - CMake 3.21 or newer.
-- A C++20-capable compiler:
-  - Windows: Visual Studio 2022 (MSVC) or a recent MinGW-w64 toolchain.
-  - Linux: GCC 11+ or Clang 13+.
-- Ninja, when using the included CMake presets. Alternatively, configure with any supported CMake generator using the manual commands below.
+- Git 2.20 or newer (CMake FetchContent uses Git to retrieve SDL3).
+- A C++20-capable compiler and a C compiler:
+  - Windows: Visual Studio 2022 with the Desktop development with C++ workload.
+  - Linux: GCC 11+ or Clang 13+ with the platform development packages required by SDL3.
+- Ninja when using the included presets. Alternatively, use another CMake generator with the manual commands below.
+- Internet access for the first configure, to retrieve the pinned SDL3 source. Subsequent builds use CMake's local dependency cache.
 
-No third-party C++ libraries are required for this milestone.
+## Dependency
+
+SpaceSim uses SDL3 **3.4.22**, pinned to the upstream `release-3.4.22` tag (commit `4efb4a0d95e8187a77f2574d197e6843e483c5bf`). SDL3 is built from source by CMake FetchContent as a static library. No prebuilt DLLs or executable installers are downloaded.
+
+SDL3 is used for native windows, event delivery, keyboard/mouse input, and future controller support. The engine-facing window and input headers do not expose SDL types.
+
+SDL3 is distributed under the zlib license. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## Configure and build
 
@@ -22,12 +30,14 @@ cmake --build --preset default
 ctest --preset default
 ```
 
+The first configure downloads the SDL3 source and builds only the configured SDL subsystems. This may take longer than later incremental builds.
+
 The executable is produced in the build directory. Typical locations:
 
 - Windows: `build/Debug/spacesim.exe` with multi-configuration generators, or `build/spacesim.exe` with Ninja.
 - Linux: `build/spacesim`.
 
-Run it:
+Run it from the repository root so the local `spacesim.ini` settings file is read and written in the expected location:
 
 ```sh
 ./build/spacesim
@@ -39,16 +49,7 @@ On Windows PowerShell:
 .\build\spacesim.exe
 ```
 
-Expected output:
-
-```text
-SpaceSim 0.0.1
-Development build — engine foundation initialized.
-```
-
 ## Configure without Ninja
-
-If Ninja is not installed, use another CMake generator. For example, with the default generator selected by CMake:
 
 ```sh
 cmake -S . -B build -DSPACESIM_BUILD_TESTS=ON
@@ -56,29 +57,49 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-On a single-configuration generator, the Debug configuration is selected during configure. On a multi-configuration generator such as Visual Studio, `--config Debug` selects the build configuration.
+On a single-configuration generator, select the build type during configure, for example `-DCMAKE_BUILD_TYPE=Debug`. On Visual Studio, `--config Debug` selects the configuration.
 
-## Release build
+## Controls
 
-```sh
-cmake --preset release
-cmake --build --preset release
+- **Escape** — close SpaceSim.
+- **F1** — toggle basic diagnostics in the window title.
+- **W/A/S/D, Space, Shift, Ctrl** — keyboard state is exposed through the platform input abstraction for future gameplay.
+- Mouse position, relative movement, and the five common mouse buttons are tracked.
+
+The current window is intentionally empty: Vulkan rendering is the next milestone. The diagnostic title reports event-loop FPS and average frame interval, not GPU rendering performance.
+
+## Settings
+
+SpaceSim reads and writes `spacesim.ini` in the current working directory. If the file is absent, defaults are used.
+
+Supported keys:
+
+```ini
+window_width=1280
+window_height=720
+window_resizable=true
+show_diagnostics=false
 ```
+
+Window dimensions are validated before use. Unknown keys are ignored for forward compatibility.
 
 ## Project structure
 
-- `include/spacesim/` — public engine headers.
-- `src/app/` — executable entry point.
-- `src/core/` — foundational core implementation.
-- `tests/` — automated tests.
+- `include/spacesim/core/` — core interfaces such as logging and settings.
+- `include/spacesim/platform/` — backend-independent window and input interfaces.
+- `src/app/` — application lifecycle and entry point.
+- `src/core/` — core implementation.
+- `src/platform/` — SDL3 platform implementation.
+- `tests/` — automated core and input-state tests.
 - `.clang-format` — shared C++ formatting rules.
-- `docs/` — product and engineering documentation.
 
 ## Current limitations
 
-- No renderer or window is created yet.
-- No external dependencies are downloaded or bundled.
-- CPU SIMD dispatch and GPU compute are design requirements only; they are not implemented in 0.0.1.
-- The current test checks only version metadata.
+- No Vulkan renderer, graphics device, or 3D scene yet.
+- No spacecraft simulation or orbital mechanics yet.
+- Gamepad subsystem initialization is present, but gamepad controls are not mapped into the input abstraction yet.
+- The settings file is currently stored in the working directory; a per-user platform configuration path will be added later.
+- The event loop is paced with a short delay while no renderer is present.
+- CPU SIMD dispatch and GPU compute remain future milestones.
 
-Keep the portable C++20 baseline buildable. Optional CPU instruction sets and GPU APIs will be introduced behind runtime capability checks in later milestones.
+Keep the portable C++20 baseline buildable. Optional CPU instruction sets and GPU compute will be introduced behind runtime capability checks.
