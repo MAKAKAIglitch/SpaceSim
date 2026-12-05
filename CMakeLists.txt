@@ -1,15 +1,46 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(SpaceSim
-    VERSION 0.0.1
+    VERSION 0.0.2
     DESCRIPTION "Open-source space simulation sandbox"
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 option(SPACESIM_BUILD_TESTS "Build SpaceSim tests" ON)
 
+include(FetchContent)
+
+# SDL3 is pinned to a stable release. Build only the subsystems currently used
+# by the application shell; keep the dependency static and source-based.
+set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+set(SDL_STATIC ON CACHE BOOL "" FORCE)
+set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SDL_INSTALL OFF CACHE BOOL "" FORCE)
+set(SDL_AUDIO OFF CACHE BOOL "" FORCE)
+set(SDL_GPU OFF CACHE BOOL "" FORCE)
+set(SDL_RENDER OFF CACHE BOOL "" FORCE)
+set(SDL_CAMERA OFF CACHE BOOL "" FORCE)
+set(SDL_HAPTIC OFF CACHE BOOL "" FORCE)
+set(SDL_SENSOR OFF CACHE BOOL "" FORCE)
+set(SDL_DIALOG OFF CACHE BOOL "" FORCE)
+set(SDL_TRAY OFF CACHE BOOL "" FORCE)
+set(SDL_JOYSTICK ON CACHE BOOL "" FORCE)
+set(SDL_HIDAPI ON CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    SDL3
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+    GIT_TAG release-3.4.22
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(SDL3)
+
 add_library(spacesim_core
     src/core/version.cpp
+    src/core/logger.cpp
+    src/core/settings.cpp
 )
 
 target_include_directories(spacesim_core
@@ -18,51 +49,59 @@ target_include_directories(spacesim_core
 )
 
 target_compile_features(spacesim_core PUBLIC cxx_std_20)
-set_target_properties(spacesim_core PROPERTIES
-    CXX_EXTENSIONS OFF
+set_target_properties(spacesim_core PROPERTIES CXX_EXTENSIONS OFF)
+
+add_library(spacesim_platform
+    src/platform/window.cpp
+    src/platform/input.cpp
 )
+
+target_include_directories(spacesim_platform
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+)
+target_link_libraries(spacesim_platform
+    PUBLIC
+        spacesim_core
+        SDL3::SDL3-static
+)
+target_compile_features(spacesim_platform PUBLIC cxx_std_20)
+set_target_properties(spacesim_platform PROPERTIES CXX_EXTENSIONS OFF)
 
 add_executable(spacesim
     src/app/main.cpp
+    src/app/application.cpp
 )
-
-target_link_libraries(spacesim PRIVATE spacesim_core)
+target_link_libraries(spacesim PRIVATE spacesim_platform)
 target_compile_features(spacesim PRIVATE cxx_std_20)
-set_target_properties(spacesim PROPERTIES
-    CXX_EXTENSIONS OFF
-)
+set_target_properties(spacesim PROPERTIES CXX_EXTENSIONS OFF)
 
-if(MSVC)
-    target_compile_options(spacesim_core PRIVATE /W4 /permissive-)
-    target_compile_options(spacesim PRIVATE /W4 /permissive-)
-else()
-    target_compile_options(spacesim_core PRIVATE
-        -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
-    )
-    target_compile_options(spacesim PRIVATE
-        -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
-    )
-endif()
+function(spacesim_enable_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /permissive-)
+    else()
+        target_compile_options(${target} PRIVATE
+            -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+        )
+    endif()
+endfunction()
+
+spacesim_enable_warnings(spacesim_core)
+spacesim_enable_warnings(spacesim_platform)
+spacesim_enable_warnings(spacesim)
 
 if(SPACESIM_BUILD_TESTS)
     enable_testing()
 
     add_executable(spacesim_tests
         tests/test_version.cpp
+        tests/test_input.cpp
+        tests/test_settings.cpp
     )
-    target_link_libraries(spacesim_tests PRIVATE spacesim_core)
+    target_link_libraries(spacesim_tests PRIVATE spacesim_platform)
     target_compile_features(spacesim_tests PRIVATE cxx_std_20)
-    set_target_properties(spacesim_tests PROPERTIES
-        CXX_EXTENSIONS OFF
-    )
+    set_target_properties(spacesim_tests PROPERTIES CXX_EXTENSIONS OFF)
+    spacesim_enable_warnings(spacesim_tests)
 
-    if(MSVC)
-        target_compile_options(spacesim_tests PRIVATE /W4 /permissive-)
-    else()
-        target_compile_options(spacesim_tests PRIVATE
-            -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
-        )
-    endif()
-
-    add_test(NAME spacesim.version COMMAND spacesim_tests)
+    add_test(NAME spacesim.core COMMAND spacesim_tests)
 endif()
