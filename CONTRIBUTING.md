@@ -2,7 +2,7 @@
 
 Thank you for your interest in SpaceSim! Contributions of all sizes are welcome: code, bug reports, design proposals, documentation, tests, translations, and constructive reviews.
 
-The project is in the 0.0.1 foundation milestone. The current code is a minimal C++20/CMake executable and smoke test; renderer and simulation features are not implemented yet. See [the development build guide](docs/DEVELOPMENT.md).
+The project is in the 0.0.2 application-shell milestone. The current code provides an SDL3 window, keyboard/mouse input abstraction, logging, settings, and basic frame diagnostics. The Vulkan renderer and simulation are not implemented yet. See [the development build guide](docs/DEVELOPMENT.md).
 
 ## Before you start
 
@@ -67,7 +67,7 @@ Do not introduce a formatter, static-analysis tool, or large dependency solely f
 
 ## Dependencies and assets
 
-Before proposing a dependency, check its upstream source, license, maintenance, platform support, and known security issues. Include the license in the project's third-party notices when a dependency is accepted.
+Before proposing a dependency, check its upstream source, license, maintenance, platform support, and known security issues. Record accepted dependencies and their licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Include the license in the project's third-party notices when a dependency is accepted.
 
 Only contribute assets that you created or are clearly licensed for redistribution. State the source and license for imported assets. Do not assume that a publicly viewable asset is free to redistribute.
 
