@@ -85,6 +85,7 @@ ctest --preset default
 - [Предложить функцию](https://github.com/MAKAKAIglitch/SpaceSim/issues/new?template=feature_request.yml)
 - [Руководство для участников](CONTRIBUTING.md)
 - [Сторонние компоненты и лицензии](THIRD_PARTY_NOTICES.md)
+- [Сторонние компоненты и лицензии](THIRD_PARTY_NOTICES.md)
 
 ## Лицензия
 
