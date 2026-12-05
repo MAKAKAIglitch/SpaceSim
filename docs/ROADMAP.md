@@ -21,9 +21,11 @@ This roadmap is directional. It is not a release schedule, and items are not com
 - [ ] Minimal renderer using Vulkan.
 - [ ] RHI boundary that can support a Direct3D 12 backend.
 - [ ] Asset loading and basic resource management.
-- [ ] Developer UI and diagnostics.
-- [x] Initial core and input-state unit-test foundation.
+- [x] Basic event-loop diagnostics in the window title (FPS and frame interval).
+- [ ] Developer UI / in-window diagnostics overlay.
+- [x] Initial core and input-state unit-test source and CTest targets (build execution still needs platform validation).
 - [ ] Integration-test foundation and CI build matrix.
+- [ ] Verify clean builds on Windows and Linux.
 
 ## Phase 2 — Simulation foundation
 
