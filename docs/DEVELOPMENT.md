@@ -16,7 +16,7 @@ This guide covers the SpaceSim `0.0.2` application-shell milestone.
 
 SpaceSim uses SDL3 **3.4.22**, pinned to the upstream `release-3.4.22` tag (commit `4efb4a0d95e8187a77f2574d197e6843e483c5bf`). SDL3 is built from source by CMake FetchContent as a static library. No prebuilt DLLs or executable installers are downloaded.
 
-SDL3 is used for native windows, event delivery, keyboard/mouse input, and future controller support. The engine-facing window and input headers do not expose SDL types.
+SDL3 is used for native windows, event delivery, keyboard and mouse input; controller support is a later milestone. The engine-facing window and input headers do not expose SDL types.
 
 SDL3 is distributed under the zlib license. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
@@ -97,7 +97,7 @@ Window dimensions are validated before use. Unknown keys are ignored for forward
 
 - No Vulkan renderer, graphics device, or 3D scene yet.
 - No spacecraft simulation or orbital mechanics yet.
-- Gamepad subsystem initialization is present, but gamepad controls are not mapped into the input abstraction yet.
+- Gamepad and controller support are not enabled in this milestone.
 - The settings file is currently stored in the working directory; a per-user platform configuration path will be added later.
 - The event loop is paced with a short delay while no renderer is present.
 - CPU SIMD dispatch and GPU compute remain future milestones.
