@@ -6,12 +6,12 @@
 int main() {
     constexpr auto current = spacesim::core::version();
 
-    if (current.major != 0 || current.minor != 0 || current.patch != 1) {
+    if (current.major != 0 || current.minor != 0 || current.patch != 2) {
         std::cerr << "Unexpected SpaceSim version components.\n";
         return EXIT_FAILURE;
     }
 
-    if (spacesim::core::version_string() != "0.0.1") {
+    if (spacesim::core::version_string() != "0.0.2") {
         std::cerr << "Unexpected SpaceSim version string.\n";
         return EXIT_FAILURE;
     }
