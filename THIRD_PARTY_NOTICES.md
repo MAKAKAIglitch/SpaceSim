@@ -8,9 +8,11 @@ This file records third-party components used by SpaceSim. The project does not 
 - **Upstream:** https://github.com/libsdl-org/SDL
 - **Version:** 3.4.22
 - **Release tag:** `release-3.4.22`
-- **Pinned commit:** `4efb4a0d95e8187a77f2574d197e6843e483c5bf`
+- **Pinned upstream commit:** `4efb4a0d95e8187a77f2574d197e6843e483c5bf`
+- **Source archive:** `SDL3-3.4.22.tar.gz` from the official GitHub release
+- **SHA-256:** `60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427`
 - **License:** zlib
-- **Integration:** fetched from upstream source and built as a static library by CMake FetchContent; no prebuilt SDL binaries are committed.
+- **Integration:** fetched from the official upstream source archive and built as a static library by CMake FetchContent; CMake verifies the archive SHA-256 before extraction; no prebuilt SDL binaries are committed.
 - **Security review snapshot (2026-12-05):** the upstream GitHub Security page showed no published advisories. The repository did not have a dedicated security policy at the time of review; this is not proof that the library is vulnerability-free.
 
 ### License text
