@@ -1,7 +1,7 @@
 # SpaceSim — Release and Development Plan
 
-**Status:** living plan; milestone 0.0.1 foundation is in progress  
-**Current project state:** initial C++20/CMake skeleton and version smoke test are present; no playable game yet.
+**Status:** living plan; milestone 0.0.2 application shell is in progress  
+**Current project state:** C++20/CMake application shell with SDL3 window/input, logging, settings, and basic diagnostics; no renderer or simulation yet.
 
 This document turns the project vision into incremental, verifiable milestones. Version numbers describe completed capabilities, not dates. A milestone is complete only when its acceptance criteria are met, tested, and documented.
 
