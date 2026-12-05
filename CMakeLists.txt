@@ -96,16 +96,29 @@ spacesim_enable_warnings(spacesim)
 if(SPACESIM_BUILD_TESTS)
     enable_testing()
 
-    add_executable(spacesim_tests
-        tests/test_version.cpp
+    add_executable(spacesim_test_version tests/test_version.cpp)
+    target_link_libraries(spacesim_test_version PRIVATE spacesim_core)
+
+    add_executable(spacesim_test_input
         tests/test_input.cpp
-        tests/test_settings.cpp
         src/platform/input.cpp
     )
-    target_link_libraries(spacesim_tests PRIVATE spacesim_core)
-    target_compile_features(spacesim_tests PRIVATE cxx_std_20)
-    set_target_properties(spacesim_tests PROPERTIES CXX_EXTENSIONS OFF)
-    spacesim_enable_warnings(spacesim_tests)
+    target_link_libraries(spacesim_test_input PRIVATE spacesim_core)
 
-    add_test(NAME spacesim.core COMMAND spacesim_tests)
+    add_executable(spacesim_test_settings tests/test_settings.cpp)
+    target_link_libraries(spacesim_test_settings PRIVATE spacesim_core)
+
+    foreach(test_target IN ITEMS
+        spacesim_test_version
+        spacesim_test_input
+        spacesim_test_settings
+    )
+        target_compile_features(${test_target} PRIVATE cxx_std_20)
+        set_target_properties(${test_target} PROPERTIES CXX_EXTENSIONS OFF)
+        spacesim_enable_warnings(${test_target})
+    endforeach()
+
+    add_test(NAME spacesim.version COMMAND spacesim_test_version)
+    add_test(NAME spacesim.input COMMAND spacesim_test_input)
+    add_test(NAME spacesim.settings COMMAND spacesim_test_settings)
 endif()
