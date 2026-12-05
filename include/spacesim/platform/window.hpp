@@ -29,12 +29,16 @@ public:
     void set_title(std::string_view title);
     [[nodiscard]] int width() const noexcept;
     [[nodiscard]] int height() const noexcept;
+    [[nodiscard]] int pixel_width() const noexcept;
+    [[nodiscard]] int pixel_height() const noexcept;
     [[nodiscard]] bool is_open() const noexcept;
 
 private:
     void* handle_{nullptr};
     int width_{0};
     int height_{0};
+    int pixel_width_{0};
+    int pixel_height_{0};
 };
 
 } // namespace spacesim::platform
