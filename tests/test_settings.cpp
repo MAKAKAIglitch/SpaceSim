@@ -1,5 +1,6 @@
 #include "spacesim/core/settings.hpp"
 
+#include <chrono>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -10,8 +11,10 @@ int main() {
     using spacesim::core::AppSettings;
     using spacesim::core::SettingsStore;
 
+    const auto unique_suffix = std::to_string(
+        std::chrono::steady_clock::now().time_since_epoch().count());
     const auto path = std::filesystem::temp_directory_path() /
-        "spacesim-settings-test.ini";
+        ("spacesim-settings-test-" + unique_suffix + ".ini");
     std::error_code filesystem_error;
     std::filesystem::remove(path, filesystem_error);
 
