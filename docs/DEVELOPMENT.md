@@ -5,16 +5,15 @@ This guide covers the SpaceSim `0.0.2` application-shell milestone.
 ## Requirements
 
 - CMake 3.21 or newer.
-- Git 2.20 or newer (CMake FetchContent uses Git to retrieve SDL3).
 - A C++20-capable compiler and a C compiler:
   - Windows: Visual Studio 2022 with the Desktop development with C++ workload.
   - Linux: GCC 11+ or Clang 13+ with the platform development packages required by SDL3.
 - Ninja when using the included presets. Alternatively, use another CMake generator with the manual commands below.
-- Internet access for the first configure, to retrieve the pinned SDL3 source. Subsequent builds use CMake's local dependency cache.
+- Internet access for the first configure, to retrieve the pinned SDL3 source archive. CMake verifies its SHA-256 before extraction; subsequent builds use CMake's local dependency cache.
 
 ## Dependency
 
-SpaceSim uses SDL3 **3.4.22**, pinned to the upstream `release-3.4.22` tag (commit `4efb4a0d95e8187a77f2574d197e6843e483c5bf`). SDL3 is built from source by CMake FetchContent as a static library. No prebuilt DLLs or executable installers are downloaded.
+SpaceSim uses SDL3 **3.4.22**, pinned to the upstream `release-3.4.22` tag (commit `4efb4a0d95e8187a77f2574d197e6843e483c5bf`). SDL3 is built from source by CMake FetchContent as a static library. The source archive is checked against SHA-256 `60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427` before extraction. No prebuilt DLLs or executable installers are downloaded.
 
 SDL3 is used for native windows, event delivery, keyboard and mouse input; controller support is a later milestone. The engine-facing window and input headers do not expose SDL types.
 
