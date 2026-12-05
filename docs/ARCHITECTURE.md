@@ -2,7 +2,7 @@
 
 **Status:** proposed architecture · decisions may change through public discussion and documented review.
 
-This document describes boundaries and constraints to preserve while the codebase is still small. It does not lock the project into specific third-party libraries.
+This document describes boundaries and constraints to preserve while the codebase is still small. The initial platform implementation uses SDL3 behind a narrow interface; other third-party choices remain open to review.
 
 ## 1. High-level layers
 
@@ -69,6 +69,10 @@ This is a logical layout, not a requirement to create every directory immediatel
 - Avoid global mutable state and hidden cross-module dependencies.
 - Keep public headers small and stable.
 - Isolate platform-specific code behind narrow interfaces.
+
+### Platform and input
+
+The application shell uses SDL3 for native window creation and event delivery. SDL types stay inside `src/platform/`; engine and game code use the project-owned `Window` and `InputState` interfaces. This keeps SDL replaceable and prevents platform events from leaking into simulation code. The current SDL3 version and license are recorded in [Third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ### Rendering
 
