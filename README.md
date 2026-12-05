@@ -90,6 +90,7 @@ Contributions from first-time contributors are welcome. You do not need to ask p
 - [Roadmap](docs/ROADMAP.md) — technical work across engine and simulation modules.
 - [Contributing guide](CONTRIBUTING.md) — how to participate.
 - [Third-party notices](THIRD_PARTY_NOTICES.md) — dependency versions and licenses.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — dependency versions and licenses.
 - [Governance](GOVERNANCE.md) — how decisions and reviews work.
 - [Security policy](SECURITY.md) — responsible vulnerability reporting.
 
