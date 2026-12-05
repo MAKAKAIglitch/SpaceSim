@@ -34,9 +34,8 @@ set(SDL_HIDAPI OFF CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
     SDL3
-    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-    GIT_TAG release-3.4.22
-    GIT_SHALLOW TRUE
+    URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
+    URL_HASH SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
 )
 FetchContent_MakeAvailable(SDL3)
 
