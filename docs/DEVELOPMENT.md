@@ -72,6 +72,8 @@ The current window is intentionally empty: Vulkan rendering is the next mileston
 
 SpaceSim reads and writes `spacesim.ini` in the current working directory. If the file is absent, defaults are used.
 
+Copy [`spacesim.ini.example`](../spacesim.ini.example) to `spacesim.ini` in the working directory, then edit the values.
+
 Supported keys:
 
 ```ini
