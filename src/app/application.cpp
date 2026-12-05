@@ -81,7 +81,8 @@ int Application::run() {
     bool running = true;
     bool show_diagnostics = settings.show_diagnostics;
     double accumulated_frame_seconds = 0.0;
-    auto diagnostics_started = previous_frame;
+    auto diagnostics_started = std::chrono::steady_clock::now();
+    auto previous_frame = diagnostics_started;
     std::uint64_t diagnostics_frames = 0;
     double last_frame_time_ms = 0.0;
     double last_frames_per_second = 0.0;
