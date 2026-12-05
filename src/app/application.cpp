@@ -84,23 +84,20 @@ int Application::run() {
     auto diagnostics_started = std::chrono::steady_clock::now();
     auto previous_frame = diagnostics_started;
     std::uint64_t diagnostics_frames = 0;
-    double last_frame_time_ms = 0.0;
     double last_frames_per_second = 0.0;
 
     spacesim::core::Logger::info("Window created. Press F1 for diagnostics; Escape to exit.");
 
     while (running) {
         const auto frame_started = std::chrono::steady_clock::now();
-        const auto frame_duration =
-            std::chrono::duration<double>(frame_started - previous_frame).count();
-        previous_frame = frame_started;
-
-        // A debugger pause or a suspended window must not create an enormous
+        // A debugger pause or suspended window must not create an enormous
         // frame delta when simulation updates are introduced.
-        const double clamped_frame_duration =
-            frame_duration < 0.0 ? 0.0 :
-            (frame_duration > 0.25 ? 0.25 : frame_duration);
-        last_frame_time_ms = clamped_frame_duration * 1000.0;
+        const double frame_seconds = std::clamp(
+            std::chrono::duration<double>(frame_started - previous_frame).count(),
+            0.0,
+            0.25);
+        previous_frame = frame_started;
+        accumulated_frame_seconds += frame_seconds;
 
         input.begin_frame();
         window.poll_events(input, running);
