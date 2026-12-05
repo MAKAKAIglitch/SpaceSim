@@ -8,7 +8,9 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <iomanip>
 #include <sstream>
 #include <string>
@@ -49,7 +51,7 @@ int Application::run() {
             std::string{"SDL initialization failed: "} + SDL_GetError());
         return 1;
     }
-    const SdlShutdown sdl_shutdown;
+    [[maybe_unused]] const SdlShutdown sdl_shutdown;
 
     spacesim::core::Logger::info(
         std::string{"Starting SpaceSim "} +
@@ -78,7 +80,7 @@ int Application::run() {
     spacesim::platform::InputState input;
     bool running = true;
     bool show_diagnostics = settings.show_diagnostics;
-    auto previous_frame = std::chrono::steady_clock::now();
+    double accumulated_frame_seconds = 0.0;
     auto diagnostics_started = previous_frame;
     std::uint64_t diagnostics_frames = 0;
     double last_frame_time_ms = 0.0;
@@ -122,14 +124,15 @@ int Application::run() {
         if (report_interval >= 0.5) {
             last_frames_per_second =
                 static_cast<double>(diagnostics_frames) / report_interval;
+            const double average_frame_time = diagnostics_frames > 0
+                ? (accumulated_frame_seconds * 1000.0) /
+                    static_cast<double>(diagnostics_frames)
+                : 0.0;
             diagnostics_frames = 0;
+            accumulated_frame_seconds = 0.0;
             diagnostics_started = now;
 
             if (show_diagnostics) {
-                const double average_frame_time =
-                    last_frames_per_second > 0.0
-                        ? 1000.0 / last_frames_per_second
-                        : 0.0;
                 window.set_title(make_diagnostics_title(
                     last_frames_per_second,
                     average_frame_time,
