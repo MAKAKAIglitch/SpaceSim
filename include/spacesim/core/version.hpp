@@ -11,8 +11,8 @@ struct Version final {
     std::uint16_t patch;
 };
 
-inline constexpr Version kVersion{0, 0, 1};
-inline constexpr std::string_view kVersionString{"0.0.1"};
+inline constexpr Version kVersion{0, 0, 2};
+inline constexpr std::string_view kVersionString{"0.0.2"};
 
 [[nodiscard]] constexpr Version version() noexcept {
     return kVersion;
