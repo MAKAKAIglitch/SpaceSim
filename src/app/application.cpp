@@ -46,7 +46,7 @@ std::string make_diagnostics_title(
 } // namespace
 
 int Application::run() {
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         spacesim::core::Logger::error(
             std::string{"SDL initialization failed: "} + SDL_GetError());
         return 1;
