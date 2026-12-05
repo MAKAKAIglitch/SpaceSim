@@ -62,14 +62,15 @@ This sequence is a planning baseline, not a promise that every item will remain 
 
 ### 0.0.2 — Application shell
 
-- Window creation and event loop.
-- Keyboard/mouse input abstraction.
-- Logging, configuration, and error reporting.
-- Frame timing and basic performance counters.
-- Basic developer diagnostics in the window title (event-loop FPS and average frame interval).
-- Clean separation between platform code and engine code.
+- SDL3 pinned to a stable upstream release and built from source.
+- Platform-owned window interface with logical and pixel dimensions.
+- Keyboard state, press/release transitions, mouse position, motion, and buttons.
+- Logging with timestamps and severity levels.
+- Validated INI-style settings persistence.
+- Bounded frame-time measurement and basic FPS/frame-interval diagnostics in the window title.
+- Clean shutdown and separation between SDL platform code and engine-facing interfaces.
 
-**Acceptance criteria:** the application opens, responds to input, reports errors usefully, and exits cleanly.
+**Acceptance criteria:** the application opens a native window, Escape closes it, F1 toggles diagnostics, settings survive a restart, core/input/settings tests pass, and the SDL dependency/version/license are documented. A Vulkan renderer is explicitly outside this milestone.
 
 ### 0.0.3 — First renderer
 
