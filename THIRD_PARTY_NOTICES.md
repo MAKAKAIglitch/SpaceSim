@@ -11,10 +11,11 @@ This file records third-party components used by SpaceSim. The project does not 
 - **Pinned commit:** `4efb4a0d95e8187a77f2574d197e6843e483c5bf`
 - **License:** zlib
 - **Integration:** fetched from upstream source and built as a static library by CMake FetchContent; no prebuilt SDL binaries are committed.
+- **Security review snapshot (2026-12-05):** the upstream GitHub Security page showed no published advisories. The repository did not have a dedicated security policy at the time of review; this is not proof that the library is vulnerability-free.
 
 ### License text
 
-Copyright (C) 1997-2026 Sam Lantinga
+Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
 
 This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
